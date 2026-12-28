@@ -99,7 +99,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const SEX={w:'<circle cx="12" cy="8" r="6" fill="none" stroke="#e0457b" stroke-width="4"/><path d="M12 14v9M8 19h8" stroke="#e0457b" stroke-width="4"/>',m:'<circle cx="9" cy="15" r="6" fill="none" stroke="#2c83c9" stroke-width="4"/><path d="M13 11l8-8M14 3h7v7" fill="none" stroke="#2c83c9" stroke-width="4"/>'};
 const I=n=>SEX[n]?`<svg class="i" viewBox="0 0 24 24" role="img" aria-label="${n=='w'?'Weibchen':'Männchen'}">${SEX[n]}</svg>`:`<img class="i" src="img/i-${n}.webp" alt="">`;
 const T=s=>{s=Math.max(0,Math.ceil(s));return s<60?s+' s':s<3600?Math.ceil(s/60)+' min':(s/3600).toFixed(1).replace('.',',')+' h'};
-const VER='2026-12-28.4';
+const VER='2026-12-28.5';
 /* ---------- Spieldaten (Balance hier anpassen, Zeiten in Sekunden) ---------- */
 const H=3600,OFFMAX=8*H,KEY='fellbande1';
 const SP={m:{n:'Meerschweinchen',baby:240,adult:660,preg:240,rest:300,life:80*H,price:46,lit:[2,4],feed:'hay'},
@@ -609,7 +609,7 @@ function coach(){if(!tb||S.tut>=TUT.length)return;const t=TUT[S.tut];if(t[2]()){
   if(sheet&&(typeof q!='string'||q.startsWith('nav')))q='#x';if(typeof q=='string'){const e=$(q);if(!e){p.hidden=true;return}const r=e.getBoundingClientRect();x=r.left+r.width/2;y=q=='#pet'?r.top+r.height*.35:r.top+Math.min(10,r.height/2)}else{x=(q[0]-cx)*Z+VW/2;y=(q[1]-cy)*Z+VH/2}
   p.hidden=false;p.style.transform=`translate(${cl(x,24,VW-24)}px,${cl(y,70,VH-20)}px)`;$('#coach').className=(sheet?'low ':'')+(y>VH*.58?'top':'')}
 /* ---------- Neuigkeiten und Update-Hinweis ---------- */
-const NEWS=[['people','Tiere vermitteln mit einem Tipp, direkt beim Kunden. Vertippt? Einfach „Rückgängig“.'],['paw','Die Leiste unten bleibt immer da. Bei den Tieren könnt ihr mit ‹ und › blättern.'],['hay','„Alle versorgen“ füttert, tränkt und mistet überall aus.'],['salat','Ein Tipp erntet alle reifen Beete und sät alle neu.'],['heart','Neu bei den Tieren: „Zucht“ zeigt fertige Paare, „Behalten“ schützt eure Lieblinge.']];
+const NEWS=[['salat','Die Beete sind wieder wie früher: Jedes Beet wird einzeln geerntet und einzeln gesät.']];
 V.news=()=>['Das ist neu',NEWS.map(([i,t])=>`<div class="row">${I(i)}<div>${t}</div></div>`).join('')+'<div class="btns"><button class="b g" data-a="close">Zum Hof</button></div>'];
 V.start=()=>{const n=S.an.map(a=>esc(a.name));return['Willkommen!',`<div style="text-align:center">${pic(S.an[0],'big')}</div><p><b>${n.slice(0,3).join(', ')} und ${n[3]}</b> warten schon auf euch. Pflegt sie, züchtet seltene Farben und baut euren Hof aus.</p><div class="btns"><button class="b g" data-a="tutgo">Zeig mir, wie es geht</button><button class="b w" data-a="close">Ich kenne mich aus</button></div>`]};
 let upSeen=false;async function checkVer(){if(upSeen||location.hostname.endsWith('claudeusercontent.com'))return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!=VER){upSeen=true;$('#upd').hidden=false}}catch(e){}}
@@ -668,13 +668,6 @@ function buyFeed(l,then){const q={};for(const p of l)q[kind(p)]=(q[kind(p)]||0)+
 {const f=A.feed;A.feed=id=>{const p=pen(id);if(p.food>92)return f(id);buyFeed([p],()=>f(id))}
 A.care=(v=40)=>{v=+v;const l=needy(v),hu=[];if(!l.length)return toast('Alle sind gut versorgt');const s=S.snd;S.snd=false;let n=0;try{for(const p of l){if(p.water<v){A.water(p.id);n++}if(p.clean<v){A.clean(p.id);n++}if(p.food<v){const q=Math.max(1,Math.ceil((100-p.food)/100*Math.max(1,inPen(p).length)));if(S.inv[kind(p)]>=q){f(p.id);n++}else hu.push(p)}}}finally{S.snd=s}if(n){snd('pop');fly('heart',5)}if(hu.length)buyFeed(hu,()=>{hu.forEach(p=>f(p.id));re()});re()};
 A.tend=id=>{const p=pen(id);if(p.water<40)A.water(id);if(p.clean<40)A.clean(id);if(S.lvl>5&&fluff(p)>1)A.brush(id);if(p.food<40)A.feed(id)}}
-/* Beete: ein Tipp erntet alles Reife, ein Tipp sät alle leeren Beete */
-const free=()=>S.beds.map((b,i)=>b.c?-1:i).filter(i=>i>=0);
-{const o=A.bed,s=A.sow;A.bed=i=>{const b=S.beds[i];if(!b.c||b.t>0)return o(i);let n=0;S.beds.forEach((b,j)=>{if(b.c&&b.t<=0&&stored()+CROP[b.c][2]<=S.cap){o(j);n++}});if(!n)return room(9999);if(!(S.tut>=0&&S.tut<TUT.length))open('bed',i)};
-A.sow=(i,k)=>{const f=free();if(S.sa===0||f.length<2)return s(i,k);const c=CROP[k][3],n=Math.min(f.length,Math.floor(S.coins/c));if(!n)return pay(c);if(IT[k][2]>S.lvl)return;for(const j of f.slice(0,n)){S.coins-=c;S.beds[j]={c:k,t:CROP[k][1]};S.c.sow=(S.c.sow||0)+1}snd('pop');fly(k,n);if(n<f.length)toast(`Münzen reichten für ${n} Beete`);closeS();re()};
-A.sa=v=>{S.sa=+v;re()};A.resow=()=>{const f=free().filter(j=>S.beds[j].last),c=f.reduce((s,j)=>s+CROP[S.beds[j].last][3],0);if(!f.length||!pay(c))return;for(const j of f){const k=S.beds[j].last;S.beds[j]={c:k,t:CROP[k][1]};S.c.sow=(S.c.sow||0)+1;fly(k,1)}snd('pop');closeS();re()}}
-V.bed=i=>{const f=free(),al=S.sa!==0&&f.length>1,n=al?f.length:1,l=f.filter(j=>S.beds[j].last),ks=[...new Set(l.map(j=>S.beds[j].last))];
-  return['Aussaat',(l.length&&S.tut>=TUT.length?`<button class="b g wide" data-a="resow">Wie zuletzt ${ks.slice(0,4).map(k=>I(k)).join('')} ${coin(l.reduce((s,j)=>s+CROP[S.beds[j].last][3],0))}</button>`:'')+(f.length>1?`<div class="tabs"><button class="${al?'on':''}" data-a="sa:1">Alle ${f.length} Beete</button><button class="${al?'':'on'}" data-a="sa:0">Nur ein Beet</button></div>`:'')+CROPS.map(k=>{const c=CROP[k];return IT[k][2]>S.lvl?`<div class="row off">${I(k)}<div><b>${c[0]}</b></div>${lock(IT[k][2])}</div>`:`<button class="row" data-a="sow:${i}:${k}">${I(k)}<div><b>${c[0]}</b><small>${T(c[1])}, Ernte ${c[2]*n}, Lager ${S.inv[k]}</small></div><span class="b">${coin(c[3]*n)}</span></button>`}).join('')]};
 /* Gebäude, Hofladen, Lieferungen, Ziele */
 {const c=A.coll;A.tapma=i=>{const m=S.ma[i];if(!m)return open('works');if(m.out.length)c(i);if(!m.q.length||!m.out.length&&sheet)open('mach',i)};const k=A.cash;A.cash=()=>S.stand.forEach((s,i)=>s.sold&&k(i));A.cashmap=()=>{A.cash();open('stand')}}
 A.shipall=()=>S.del.forEach((o,i)=>{if(o.wait<=0&&has2(o.q))A.ship(i)});
