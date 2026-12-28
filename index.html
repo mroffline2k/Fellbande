@@ -86,7 +86,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const SEX={w:'<circle cx="12" cy="8" r="6" fill="none" stroke="#e0457b" stroke-width="4"/><path d="M12 14v9M8 19h8" stroke="#e0457b" stroke-width="4"/>',m:'<circle cx="9" cy="15" r="6" fill="none" stroke="#2c83c9" stroke-width="4"/><path d="M13 11l8-8M14 3h7v7" fill="none" stroke="#2c83c9" stroke-width="4"/>'};
 const I=n=>SEX[n]?`<svg class="i" viewBox="0 0 24 24" role="img" aria-label="${n=='w'?'Weibchen':'Männchen'}">${SEX[n]}</svg>`:`<img class="i" src="img/i-${n}.webp" alt="">`;
 const T=s=>{s=Math.max(0,Math.ceil(s));return s<60?s+' s':s<3600?Math.ceil(s/60)+' min':(s/3600).toFixed(1).replace('.',',')+' h'};
-const VER='2026-12-28.2';
+const VER='2026-12-28.3';
 /* ---------- Spieldaten (Balance hier anpassen, Zeiten in Sekunden) ---------- */
 const H=3600,OFFMAX=8*H,KEY='fellbande1';
 const SP={m:{n:'Meerschweinchen',baby:240,adult:660,preg:240,rest:300,life:80*H,price:46,lit:[2,4],feed:'hay'},
@@ -127,7 +127,7 @@ const IT={hay:['Heu',2,1],grain:['Körner',2,1],salat:['Salat',3,1,4],karotte:['
  mix:['Kraftmüsli',52,7,14],teller:['Gemüseteller',26,4,11],stange:['Knabberstange',34,5,14],keks:['Kräuterkekse',44,6,17],spiess:['Paprikaspieß',88,10,22],torte:['Erdbeertörtchen',150,14,30],
  kissen:['Kuschelkissen',80,6],tuch:['Halstuch',98,8],matte:['Hängematte',150,11],ball:['Weidenball',72,9],rolle:['Raschelrolle',112,12],saft:['Gurkensaft',74,15,16],ebsaft:['Erdbeersaft',138,17,26]};
 const MAT={brett:'Bretter',nagel:'Nägel',band:'Klebeband'},CROPS=['salat','karotte','weizen','kraut','gurke','sonne','paprika','erdbeere'],CROPT={};
-Object.assign(CROP,{salat:['Salat',60,2,3],karotte:['Möhren',240,2,6],weizen:['Weizen',90,3,3],kraut:['Kräuter',600,2,10],gurke:['Gurken',420,2,10],sonne:['Sonnenblumen',840,2,16],paprika:['Paprika',1200,2,20],erdbeere:['Erdbeeren',1800,3,34]});
+Object.assign(CROP,{salat:['Salat',40,2,3],karotte:['Möhren',150,2,6],weizen:['Weizen',60,3,3],kraut:['Kräuter',360,2,10],gurke:['Gurken',270,2,10],sonne:['Sonnenblumen',540,2,16],paprika:['Paprika',780,2,20],erdbeere:['Erdbeeren',1200,3,34]});
 /* Gebäude: [Name, Level, Preis, Beschreibung, {Ware:[Zeit, Zutaten, Menge]}] */
 const MA=[['Futtermühle',2,120,'Macht aus der Ernte Futter',{hay:[90,{weizen:2},4],grain:[120,{weizen:1,karotte:1},5],mix:[420,{sonne:1,weizen:2,kraut:1},1]}],
  ['Snackküche',4,380,'Leckereien für Tiere und Kunden',{teller:[180,{salat:2,karotte:1},1],stange:[360,{weizen:3,grain:2},1],keks:[540,{weizen:2,kraut:1},1],spiess:[900,{paprika:1,gurke:1},1],torte:[1800,{erdbeere:2,weizen:3},1]}],
@@ -143,7 +143,7 @@ const league=()=>LIGA.reduce((r,l,i)=>S.tro>=l[1]?i:r,0),bonus=()=>1+(S.deco.len
 /* Erfolge: [Name, Zähler, drei Ziele] */
 const ACH=[['Streichelprofi',c=>c.pet,[50,400,2000]],['Züchterherz',c=>c.birth,[5,30,120]],['Vermittler',c=>c.sold,[10,75,300]],['Grüner Daumen',c=>c.crop,[25,200,1000]],['Meister der Manufaktur',c=>c.made,[10,100,500]],['Lieferheld',c=>c.deliv,[5,50,250]],['Farbforscher',()=>Object.keys(S.dex).length,[12,26,46]],['Schaustar',c=>c.win,[1,10,40]],['Fellpfleger',c=>c.fell,[20,200,1000]],['Baumeister',()=>S.pens.length+S.ma.filter(Boolean).length+S.deco.length,[6,14,21]],['Dauergast',()=>S.day.n,[3,14,60]],['Seelenverwandt',()=>S.an.filter(a=>a.bond>=90).length,[1,4,10]]];
 /* Tagesaufgaben */
-const DT=[['Streichle 20-mal','pet',20],['Ernte 8-mal','crop',8],['Beliefere 2 Kunden mit dem Lastwagen','deliv',2],['Stelle 5 Waren her','made',5],['Vermittle 2 Tiere','sold',2],['Fülle 6 Näpfe oder Tränken','feed',6],['Bürste 6 Fellflocken','fell',6],['Bekomme einen Wurf','birth',1]];
+const DT=[['Streichle 20-mal','pet',20],['Ernte 8-mal','crop',8],['Beliefere 2 Kunden mit dem Lastwagen','deliv',2],['Stelle 5 Waren her','made',5],['Vermittle 2 Tiere','sold',2],['Fülle 4 Näpfe oder Tränken','feed',4],['Bürste 6 Fellflocken','fell',6],['Bekomme einen Wurf','birth',1]];
 const GIFT=[['coin',60],['klee',2],['brett',2],['coin',150],['nagel',2],['klee',4],['truhe',1]];
 const WEEK=[150,400,900,1700,2800,4300,6200,8500,11500,15000],WREW=[['coin',80],['brett',2],['klee',3],['nagel',2],['coin',250],['band',2],['klee',5],['truhe',1],['coin',600],['klee',12]];
 const THEME=[['Das schönste Langhaar',a=>pheno(a.sp,a.g).l],['Goldene Zeiten',a=>['gold','creme'].includes(pheno(a.sp,a.g).c)],['Pandas gesucht',a=>pheno(a.sp,a.g).c=='schwarz'&&pheno(a.sp,a.g).s<2],['Struppig und schick',a=>pheno(a.sp,a.g).r],['Seltene Farben',a=>['flieder','schiefer','weiss'].includes(pheno(a.sp,a.g).c)],['Schokoladenseite',a=>pheno(a.sp,a.g).c=='schoko'],['Beste Freunde',a=>a.bond>=60],['Hamster-Gala',a=>a.sp=='h'],['Meerschweinchen-Gala',a=>a.sp=='m']];
@@ -151,7 +151,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const RIV=['Hof Sonnenschein','Mühlentaler Nager','Villa Kunterfell','Die Rennmeeris','Hof Butterblume','Fellnasen-Farm','Haus Haselnuss','Zucht Löwenzahn'];
 const stored=()=>Object.keys(IT).reduce((s,k)=>s+(S.inv[k]||0),0),nm=k=>k=='coin'?'Münzen':k=='klee'?'Glücksklee':k=='truhe'?'Schatztruhe':MAT[k]||IT[k][0];
 /* Alte Spielstände ergänzen */
-function upgrade(){const d={klee:5,tro:0,cap:80,capn:0,ma:[],deco:[],del:[],stand:[{},{},{}],ach:{},show:null,day:{d:'',n:0,s:0,got:1,t:[],chest:0},wk:{id:'',x:0,g:0},mu:true,tm:Date.now(),cu:{},col:null,ver:'alt',tut:S.c.pet>0||S.lvl>1?99:-1};S.c.sow=S.c.sow||0;S.speed=1;for(const k in d)if(S[k]===undefined)S[k]=d[k];for(const k in IT)S.inv[k]=S.inv[k]||0;for(const k in MAT)S.inv[k]=S.inv[k]||0;for(const k of['made','deliv','win','fell','show'])S.c[k]=S.c[k]||0;
+function upgrade(){const d={klee:5,tro:0,cap:80,capn:0,ma:[],deco:[],del:[],stand:[{},{},{}],ach:{},show:null,day:{d:'',n:0,s:0,got:1,t:[],chest:0},wk:{id:'',x:0,g:0},mu:true,tm:Date.now(),cu:{},col:null,ver:'alt',tut:S.c.pet>0||S.lvl>1?99:-1};S.c.sow=S.c.sow||0;S.speed=1;for(const b of S.beds)if(b.c&&b.t>CROP[b.c][1])b.t=CROP[b.c][1];for(const k in d)if(S[k]===undefined)S[k]=d[k];for(const k in IT)S.inv[k]=S.inv[k]||0;for(const k in MAT)S.inv[k]=S.inv[k]||0;for(const k of['made','deliv','win','fell','show'])S.c[k]=S.c[k]||0;
   if(S.cap<stored())S.cap=Math.ceil(stored()/20)*20;while(S.del.length<delMax())S.del.push(newDel());calendar()}
 const delMax=()=>S.lvl<2?0:S.lvl<8?3:S.lvl<12?4:S.lvl<16?5:6;
 function calendar(){const t=today(),D=S.day;if(D.d!=t){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');D.s=D.d==ys?D.s%7+1:D.d?Math.max(1,D.s):1;D.d=t;D.n++;D.got=0;D.chest=0;
@@ -223,7 +223,7 @@ function fresh(){S={v:1,t:Date.now(),nid:1,coins:140,xp:0,lvl:1,speed:1,snd:true
   const set=(a,g)=>{Object.assign(a.g,g);return a},n=(sp,sex,name,g,pen)=>{S.an.push(set(mk(sp,sex,{name,pen}),g))};
   n('m','w',freshName('w'),{B:[1,0],E:[1,0],D:[1,1],C:[1,1],S:[1,0],L:[1,0],R:[0,0]},1);n('m','m',freshName('m'),{B:[1,0],E:[0,0],D:[1,0],C:[1,1],S:[1,1],L:[1,0],R:[1,0]},1);
   n('h','w',freshName('w'),{B:[1,0],E:[0,0],D:[1,0],C:[1,1],S:[1,1],L:[1,1],R:[1,0]},2);n('h','m',freshName('m'),{B:[1,0],E:[1,0],D:[1,0],C:[1,0],S:[1,0],L:[1,0],R:[1,0]},2);
-  S.pens[0].food=45;S.pens[1].water=35;S.an.forEach(seen);S.beds[0]={c:'salat',t:0};S.beds[1]={c:'karotte',t:90};
+  S.pens[0].food=35;S.pens[1].water=35;S.an.forEach(seen);S.beds[0]={c:'salat',t:0};S.beds[1]={c:'karotte',t:90};
   trend();stock();for(let i=0;i<3;i++)S.orders.push(newOrder(i<2));upgrade();S.ver=VER;S.tut=-1}
 function newPen(type,id){return{id:id||S.pens.length+1,type,food:100,water:100,clean:100,up:{}}}
 const pen=id=>S.pens.find(p=>p.id==id),ani=id=>S.an.find(a=>a.id==id),inPen=p=>S.an.filter(a=>a.pen==p.id);
@@ -252,14 +252,14 @@ function step(dt,off){econ(dt,off);
   for(const b of S.beds)if(b.c&&b.t>0)b.t-=dt;
   S.orders.forEach((o,i)=>{if(o.wait>0){o.wait-=dt;if(o.wait<=0){S.orders[i]=newOrder(i==0);dirty=1}}});
   for(const p of S.pens){const n=inPen(p).reduce((s,a)=>s+(baby(a)?.4:1),0);
-    p.food=cl(p.food-n*dt/(p.up.auto?180:60));p.water=cl(p.water-n*dt/(p.up.trank?160:54));p.clean=cl(p.clean-n*dt/(p.type=='o'?130:85));
+    p.food=cl(p.food-n*dt/(p.up.auto?480:160));p.water=cl(p.water-n*dt/(p.up.trank?450:150));p.clean=cl(p.clean-n*dt/(p.type=='o'?360:240));
     const q=[p.food,p.water,p.clean].map(v=>Math.min(1,v/30)),full=space(p)<0,comf=(p.up.haus||p.up.rad?7:0)+(p.up.tunnel?7:0)+(p.type=='o'?6:0);
     for(const a of inPen(p)){const w0=baby(a),w1=adult(a),h0=a.health;a.age+=dt;if(w0!=baby(a)||w1!=adult(a))dirty=1;
-      const aim=cl((q[0]+q[1]+q[2])*24+comf+a.bond*.12-(full?30:0)-(a.sick?20:0));a.mood+=(aim-a.mood)*Math.min(1,dt/240);
+      const aim=cl((q[0]+q[1]+q[2])*24+comf+a.bond*.12-(full?30:0)-(a.sick?20:0));a.mood+=(aim-a.mood)*Math.min(1,dt/(aim<a.mood?900:200));
       a.pt=Math.min(12,a.pt+dt/50);a.rest=Math.max(0,a.rest-dt);
       const bad=[p.food,p.water,p.clean].filter(v=>v<=0).length+(full&&a.mood<30?1:0);
-      if(bad)a.health-=bad*dt/75/a.vit;else if(!a.sick)a.health+=dt/36;if(a.sick)a.health-=dt/90;
-      if(!a.sick&&(a.health<35||(!off&&p.clean<12&&R()<dt/2400))){a.sick=true;dirty=1;if(!off)toast(a.name+' ist krank. Kräuter oder Tierarzt helfen.')}
+      if(bad)a.health-=bad*dt/220/a.vit;else if(!a.sick)a.health+=dt/36;if(a.sick)a.health-=dt/240;
+      if(!a.sick&&(a.health<35||(!off&&p.clean<12&&R()<dt/7200))){a.sick=true;dirty=1;if(!off)toast(a.name+' ist krank. Kräuter oder Tierarzt helfen.')}
       a.health=Math.max(off?Math.min(h0,42):0,cl(a.health));
       if(a.preg>0){a.preg-=dt;if(a.preg<=0)birth(a,off)}
       if(!off&&(a.health<=0||a.age>SP[a.sp].life))bye(a)}}}
@@ -370,7 +370,7 @@ function scene(now,dt){
   if(!REDUCE)ambient(now,dt);
   if(now-flags.t>400||now<flags.t)flags={t:now,ok:nCust()||nCol(),del:nDel(),sold:S.stand.some(q=>q.sold)};
   for(const{p,i,as}of pens){const[x,y]=PENP[i];if(!inV(x,y,480))continue;let n=0;for(const[a,b]of as){if(!baby(a))n++;if(b.sx)hits.push([b.sx,b.sy,b.r,'open:animal:'+a.id])}const bb=as.length-n;
-    const nd=NEED.filter(([k])=>p[k]<55);if(S.lvl>5&&fluff(p)>1)nd.push(['fell','brush']);nd.forEach(([k,act],j)=>bubble(x+(j-(nd.length-1)/2)*112,y-235,k=='fell'?'fell':k=='food'?SP[PT[p.type][2]].feed:k,act+':'+p.id,k!='fell'&&p[k]<18,now,j+i));
+    const nd=NEED.filter(([k])=>p[k]<40);if(S.lvl>5&&fluff(p)>1)nd.push(['fell','brush']);nd.forEach(([k,act],j)=>bubble(x+(j-(nd.length-1)/2)*112,y-235,k=='fell'?'fell':k=='food'?SP[PT[p.type][2]].feed:k,act+':'+p.id,k!='fell'&&p[k]<18,now,j+i));
     label(`${n}/${PT[p.type][1]}${bb?' +'+bb:''}`,x,y+150,30)}
   S.beds.forEach((b,i)=>{const[x,y]=BEDP[i];if(b.c&&b.t>0&&inV(x,y,90)){stamp('bd'+b.c,70,70,t=>{t.fillStyle='#fffdf5';t.strokeStyle='#c98a4b';t.lineWidth=4;t.beginPath();t.arc(0,0,30,0,7);t.fill();t.stroke();icoOn(t,b.c,0,0,44)},x,y-38);label(T(b.t),x,y+14,26)}});
   if(flags.ok)bubble(1320,890,'people','open:orders',false,now,3);
@@ -459,9 +459,9 @@ function greet(){if(welcome){open('welcome');welcome=''}}
 const A={
  open:(v,...x)=>open(v,...x),close:closeS,back,log:()=>open('log'),
  quest(){const q=quest();if(q[1]>=q[2]){S.coins+=q[3];S.q++;xp(15);fly('coin',6);snd('coin');re()}else toast(q[0])},
- feed(id){const p=pen(id),k=SP[PT[p.type][2]].feed;if(p.food>92)return toast('Der Napf ist noch voll');const n=Math.max(1,Math.ceil((100-p.food)/100*Math.max(1,inPen(p).length)));if(S.inv[k]<n){toast(`Zu wenig ${k=='hay'?'Heu':'Körner'}. Auf dem Markt gibt es Nachschub.`);return snd('no')}S.inv[k]-=n;p.food=100;S.c.feed++;xp(2);fly(k);snd('pop');re()},
- water(id){const p=pen(id);if(p.water>92)return toast('Noch genug Wasser da');p.water=100;S.c.feed++;xp(1);fly('water');snd('pop');re()},
- clean(id){const p=pen(id);if(p.clean>92)return toast('Hier ist alles sauber');p.clean=100;xp(3);fly('clean');snd('pop');re()},
+ feed(id){const p=pen(id),k=SP[PT[p.type][2]].feed;if(p.food>92)return toast('Der Napf ist noch voll');const n=Math.max(1,Math.ceil((100-p.food)/100*Math.max(1,inPen(p).length)));if(S.inv[k]<n){toast(`Zu wenig ${k=='hay'?'Heu':'Körner'}. Auf dem Markt gibt es Nachschub.`);return snd('no')}S.inv[k]-=n;p.food=100;S.c.feed++;xp(4);fly(k);snd('pop');re()},
+ water(id){const p=pen(id);if(p.water>92)return toast('Noch genug Wasser da');p.water=100;S.c.feed++;xp(2);fly('water');snd('pop');re()},
+ clean(id){const p=pen(id);if(p.clean>92)return toast('Hier ist alles sauber');p.clean=100;xp(6);fly('clean');snd('pop');re()},
  bed(i){const b=S.beds[i];if(!b.c)return open('bed',i);if(b.t>0)return toast(`Noch ${T(b.t)} bis zur Ernte`);S.inv[b.c]+=CROP[b.c][2];S.c.crop++;xp(3);fly(b.c);snd('pop');S.beds[i]={};re()},
  sow(i,k){if(S.beds[i].c||!pay(CROP[k][3]))return;S.beds[i]={c:k,t:CROP[k][1]};snd('pop');closeS();re()},
  treat(id,k){const a=ani(id);if(!S.inv[k])return;S.inv[k]--;a.bond=cl(a.bond+(k=='karotte'?7:4));a.mood=cl(a.mood+10);if(k=='kraut'){a.health=cl(a.health+45);if(a.sick&&a.health>50){a.sick=false;toast(a.name+' ist wieder gesund')}}fly('heart',5);snd(a.sp=='m'?'squeak':'hsq');xp(2);re()},
@@ -542,13 +542,13 @@ Object.assign(A,{
  brush(id){const p=pen(id),n=fluff(p);if(!n||!room(n))return;for(const a of inPen(p))if(a.fl>=1){a.fl=0;a.bond=cl(a.bond+1)}S.inv.fell+=n;S.c.fell+=n;xp(n*2);fly('fell',Math.min(8,n+1));snd('pop');luck(.05);re()},
  enter(id){const a=ani(id),w=S.show;if(!a||w.res)return;const L=league(),me=judge(a),rs=RIV.slice().sort(()=>R()-.5).slice(0,4).map(n=>[n,Math.round(34+L*7+R()*(26+L*2)),0]);rs.push([a.name,me,1]);rs.sort((x,y)=>y[1]-x[1]||y[2]-x[2]);const pl=rs.findIndex(r=>r[2]),tr=[14,8,3,0,-3][pl],c=earn([120,70,40,20,10][pl]*(1+S.lvl*.12));S.tro=Math.max(0,S.tro+tr);S.coins+=c;S.c.show++;if(pl==0){S.c.win++;S.klee+=2}xp([40,25,15,8,5][pl]);a.mood=cl(a.mood+10);w.res=rs;w.txt=`Platz ${pl+1} für ${esc(a.name)}: ${c} Münzen, ${tr>0?'+':''}${tr} Pokale${pl==0?' und 2 Glücksklee':''}.${league()>L?' Ihr seid aufgestiegen!':''}`;snd(pl<2?'lvl':'pop');fly(pl<3?'pokal':'heart',8);re()},
  mus(){S.mu=!S.mu;music();re()},
- bed(i){const b=S.beds[i];if(!b.c)return open('bed',i);if(b.t>0)return open('grow',i);const n=CROP[b.c][2];if(!room(n))return;S.inv[b.c]+=n;S.c.crop++;xp(2+Math.round(CROP[b.c][1]/150));fly(b.c);snd('pop');luck();const k=b.c;S.beds[i]={last:k};re()},
+ bed(i){const b=S.beds[i];if(!b.c)return open('bed',i);if(b.t>0)return open('grow',i);const n=CROP[b.c][2];if(!room(n))return;S.inv[b.c]+=n;S.c.crop++;xp(2+Math.round(CROP[b.c][1]/100));fly(b.c);snd('pop');luck();const k=b.c;S.beds[i]={last:k};re()},
  sow(i,k){if(S.beds[i].c||IT[k][2]>S.lvl||!pay(CROP[k][3]))return;S.beds[i]={c:k,t:CROP[k][1]};S.c.sow=(S.c.sow||0)+1;snd('pop');const nx=S.beds.findIndex(b=>!b.c);if(nx>=0)open('bed',nx);else closeS();re()},
  treat(id,k){const a=ani(id);if(!S.inv[k]||!IT[k][3])return;S.inv[k]--;a.bond=cl(a.bond+IT[k][3]);a.mood=cl(a.mood+10);if(k=='kraut'||k=='keks'){a.health=cl(a.health+45);if(a.sick&&a.health>50){a.sick=false;toast(a.name+' ist wieder gesund')}}fly('heart',5);snd(a.sp=='m'?'squeak':'hsq');xp(2);re()}
 });
 V.grow=i=>{const b=S.beds[i];return b.c?[CROP[b.c][0],`<div class="row">${I(b.c)}<div><b>Reif in ${live(()=>T(b.t))}</b></div></div><div class="btns"><button class="b w" data-a="fast:bed:${i}">Sofort ernten ${klee(speed(b.t))}</button></div>`]:V.bed(i)};
 function payK(n){if(S.klee<n){toast(`Dafür fehlen noch ${n-S.klee} Glücksklee. Ihr bekommt ihn durch Level, Ziele und Erfolge.`);snd('no');return false}S.klee-=n;return true}
-{const c=A.clean,g=A.give,s=A.sell,p=A.pen,b=A.addbed;A.clean=id=>{const v=pen(id).clean;c(id);if(v<=92)luck(.09)};
+{const c=A.clean,g=A.give,s=A.sell,p=A.pen,b=A.addbed;A.clean=id=>{const v=pen(id).clean;c(id);if(v<=92)luck(.18)};
  A.give=(i,id)=>{const o=S.orders[i],v=o.pay;o.pay=earn(v);g(i,id);o.pay=v;luck(.35)};
  A.pen=k=>{const n=S.pens.length;if(n<8&&S.lvl<PENLV[n])return toast(`Das ${n+1}. Gehege gibt es ab Level ${PENLV[n]}`),snd('no');p(k)};A.addbed=()=>{const n=S.beds.length;if(n<8&&S.lvl<BEDLV[n])return toast(`Das ${n+1}. Beet gibt es ab Level ${BEDLV[n]}`),snd('no');b()}}
 /* ---------- Musik: eigene kleine Spieluhr-Melodie, im Browser erzeugt ---------- */
@@ -596,7 +596,7 @@ function coach(){if(!tb||S.tut>=TUT.length)return;const t=TUT[S.tut];if(t[2]()){
   if(sheet&&(typeof q!='string'||q.startsWith('nav')))q='#x';if(typeof q=='string'){const e=$(q);if(!e){p.hidden=true;return}const r=e.getBoundingClientRect();x=r.left+r.width/2;y=q=='#pet'?r.top+r.height*.35:r.top+Math.min(10,r.height/2)}else{x=(q[0]-cx)*Z+VW/2;y=(q[1]-cy)*Z+VH/2}
   p.hidden=false;p.style.transform=`translate(${cl(x,24,VW-24)}px,${cl(y,70,VH-20)}px)`;$('#coach').className=(sheet?'low ':'')+(y>VH*.58?'top':'')}
 /* ---------- Neuigkeiten und Update-Hinweis ---------- */
-const NEWS=[['star','Android-Tablets: Das Spiel läuft jetzt deutlich flüssiger, auch mit vielen Tieren.'],['book','Tierliste und Zuchtbuch öffnen sich ohne Ruckeln.'],['people','Kunden zahlen immer mehr als der Sofortverkauf. Ihr könnt feilschen, Stammkunden gewinnen und Sammler beliefern.'],['salat','Über jedem Beet seht ihr, was gerade wächst.']];
+const NEWS=[['salat','Alle Pflanzen wachsen etwa ein Drittel schneller.'],['hay','Futter und Wasser reichen fast dreimal so lange.'],['clean','Gehege bleiben fast dreimal so lange sauber.'],['heart','Tiere bleiben viel länger zufrieden und gesund.']];
 V.news=()=>['Das ist neu',NEWS.map(([i,t])=>`<div class="row">${I(i)}<div>${t}</div></div>`).join('')+'<div class="btns"><button class="b g" data-a="close">Zum Hof</button></div>'];
 V.start=()=>{const n=S.an.map(a=>esc(a.name));return['Willkommen!',`<div style="text-align:center">${pic(S.an[0],'big')}</div><p><b>${n.slice(0,3).join(', ')} und ${n[3]}</b> warten schon auf euch. Pflegt sie, züchtet seltene Farben und baut euren Hof aus.</p><div class="btns"><button class="b g" data-a="tutgo">Zeig mir, wie es geht</button><button class="b w" data-a="close">Ich kenne mich aus</button></div>`]};
 let upSeen=false;async function checkVer(){if(upSeen||location.hostname.endsWith('claudeusercontent.com'))return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!=VER){upSeen=true;$('#upd').hidden=false}}catch(e){}}
