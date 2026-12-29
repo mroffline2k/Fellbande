@@ -1,4 +1,4 @@
-const C='fellbande-01dabd40';
+const C='fellbande-3f65a08a';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('fellbande-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 // Seite: Netz zuerst (Updates kommen an), Bilder: Speicher zuerst

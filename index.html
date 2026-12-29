@@ -78,7 +78,7 @@ input,textarea{font:inherit;font-size:17px;width:100%;padding:9px 12px;border:3p
 #sheet.on:not(.full){padding-bottom:var(--nh);background:linear-gradient(#2b1a0880 calc(100% - var(--nh)),#6e3c15 calc(100% - var(--nh)))}#sheet.on:not(.full)~nav{z-index:31}#sheet.on~nav button{height:clamp(52px,14vw,68px)}#sheet.on~nav .i{height:58%;width:60%;top:-4px}#sheet.on:not(.full) #body{padding-bottom:18px}nav button.on{}#sheet.on~nav button.on{background:linear-gradient(#ffd95a,#f79a13);border-color:#8a4b06}
 #care{position:fixed;z-index:19;right:12px;bottom:calc(clamp(66px,19vw,94px) + 30px + env(safe-area-inset-bottom,0px));animation:pul 1s ease-in-out infinite alternate}#care .i{width:30px;height:30px}
 #act{position:fixed;z-index:52;left:50%;bottom:calc(var(--nh) + 12px);transform:translateX(-50%);width:min(94%,460px);display:flex;align-items:center;gap:10px;background:linear-gradient(#7d4a22,#5c3112);border:2.5px solid #f3cd86;color:#fff;border-radius:18px;padding:8px 10px 8px 14px;box-shadow:0 5px 12px #0008}#act span{flex:1;font-size:15.5px;line-height:1.2}#act .i{width:24px;height:24px}
-#sheet.on~#toast{top:calc(6px + env(safe-area-inset-top,0px))}.wide{width:100%;margin:2px 0 8px;min-height:50px}.wide .i{width:30px;height:30px}
+#sheet.on~#toast{top:calc(6px + env(safe-area-inset-top,0px))}.mx{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:7px 0}.mx i{height:30px;border-radius:9px;font-style:normal;text-align:center;line-height:28px}.mx .y{border:2px solid #8a5a2b}.mx .q{background:#efdcb2;color:#a98a5c;font-size:14px}.mixf .tag{background:#e6d5fb;border-color:#a884d8}.wide{width:100%;margin:2px 0 8px;min-height:50px}.wide .i{width:30px;height:30px}
 .ord{position:relative;background:linear-gradient(#fff,#fffaf0);border:2px solid var(--line);border-radius:18px;padding:8px 10px 10px;margin:9px 0;box-shadow:0 2px 0 #d9b272;overflow:hidden}.ord.cur{background:linear-gradient(#f3ffdc,#e2f7b8);border-color:#8ec64a}.ord .kd{float:left;width:58px;margin:0 9px 2px 0}.ord .hd{overflow:hidden;min-height:58px;padding-right:38px}.ord small{display:block;color:var(--soft);font-size:14.5px;line-height:1.25}.ord .nf{margin-top:2px}.off2{background:#fbf1da;box-shadow:none}.off2 .kd{width:50px;opacity:.75}.off2 .hd{min-height:0}
 .nx{position:absolute;right:2px;top:2px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0}.nx .i{width:24px;height:24px}
 .go{clear:both;display:flex;gap:7px;align-items:center;margin-top:6px}.go .b{padding:7px 10px 9px;min-height:48px;font-size:16px;white-space:nowrap}.go .b.g{flex:1;font-size:17px}.go .b .i{width:25px;height:25px}.go canvas.pic{width:66px;height:56px}
@@ -99,7 +99,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const SEX={w:'<circle cx="12" cy="8" r="6" fill="none" stroke="#e0457b" stroke-width="4"/><path d="M12 14v9M8 19h8" stroke="#e0457b" stroke-width="4"/>',m:'<circle cx="9" cy="15" r="6" fill="none" stroke="#2c83c9" stroke-width="4"/><path d="M13 11l8-8M14 3h7v7" fill="none" stroke="#2c83c9" stroke-width="4"/>'};
 const I=n=>SEX[n]?`<svg class="i" viewBox="0 0 24 24" role="img" aria-label="${n=='w'?'Weibchen':'Männchen'}">${SEX[n]}</svg>`:`<img class="i" src="img/i-${n}.webp" alt="">`;
 const T=s=>{s=Math.max(0,Math.ceil(s));return s<60?s+' s':s<3600?Math.ceil(s/60)+' min':(s/3600).toFixed(1).replace('.',',')+' h'};
-const VER='2026-12-28.5';
+const VER='2026-12-29.1';
 /* ---------- Spieldaten (Balance hier anpassen, Zeiten in Sekunden) ---------- */
 const H=3600,OFFMAX=8*H,KEY='fellbande1';
 const SP={m:{n:'Meerschweinchen',baby:240,adult:660,preg:240,rest:300,life:80*H,price:46,lit:[2,4],feed:'hay'},
@@ -120,13 +120,13 @@ let QUEST=[['Streichle ein Tier',c=>c.pet,1,20],['Fülle 2-mal Futter oder Wasse
 const FREQ={B:.4,E:.45,D:.3,C:.22,S:.4,L:.35,R:.35};
 const newG=()=>{const g={};for(const l in FREQ)g[l]=[R()<FREQ[l]?0:1,R()<FREQ[l]?0:1];return g};
 const has=(g,l)=>g[l][0]+g[l][1]>0;
-const pheno=(sp,g)=>({c:!has(g,'C')?'weiss':!has(g,'E')?(has(g,'D')?'gold':'creme'):has(g,'B')?(has(g,'D')?'schwarz':'schiefer'):(has(g,'D')?'schoko':'flieder'),
+const pheno=(sp,g)=>({z:g.z,z2:g.z2,c:!has(g,'C')?'weiss':!has(g,'E')?(has(g,'D')?'gold':'creme'):has(g,'B')?(has(g,'D')?'schwarz':'schiefer'):(has(g,'D')?'schoko':'flieder'),
   s:!has(g,'C')?2:g.S[0]+g.S[1],l:!has(g,'L'),r:sp=='m'?has(g,'R'):!has(g,'R')});
 const visible=g=>{const v={L:1,R:1,C:1};if(has(g,'C')){v.S=1;v.E=1;v.D=1;if(has(g,'E'))v.B=1}return v};
 const known=a=>{const v=visible(a.g),k={};for(const l in FREQ)k[l]=a.k[l]||(v[l]?(l=='S'||!has(a.g,l)?2:1):0);return k};
 const cross=(a,b)=>{const g={};for(const l in FREQ)g[l]=[pick(a[l]),pick(b[l])].sort((x,y)=>y-x);return g};
 const coat=(sp,p)=>[p.l?'Langhaar':'Kurzhaar',p.r?(sp=='m'?'Rosette':'Satin'):''].filter(Boolean).join(', ');
-const looks=a=>{const p=pheno(a.sp,a.g);return COL[p.c][0]+(p.c=='weiss'?'':', '+PAT[p.s])+', '+coat(a.sp,p)};
+const looks=a=>{const p=pheno(a.sp,a.g);return cname(p)+(p.c=='weiss'&&!p.z?'':', '+pname(p))+', '+coat(a.sp,p)};
 /* Prognose nutzt nur, was der Spieler wissen kann */
 function forecast(a,b){const ga=x=>{const k=known(x),g={};for(const l in FREQ)g[l]=k[l]==2?x.g[l]:[k[l]?1:(R()<FREQ[l]?0:1),R()<FREQ[l]?0:1];return g},n={};
   for(let i=0;i<600;i++){const c=pheno(a.sp,cross(ga(a),ga(b))).c;n[c]=(n[c]||0)+1}
@@ -148,38 +148,38 @@ const MA=[['Futtermühle',2,120,'Macht aus der Ernte Futter',{hay:[90,{weizen:2}
  ['Holzwerkstatt',9,1700,'Spielzeug für kleine Nager',{ball:[720,{weizen:4,kraut:1},1],rolle:[1200,{fell:3,karotte:3},1]}],
  ['Saftfass',15,4200,'Frisch gepresste Säfte',{saft:[900,{gurke:3},1],ebsaft:[1500,{erdbeere:2,salat:2},1]}]];
 const DEKO=[['Herzbrunnen',5,900],['Plauderbank',3,150],['Laterne',4,220],['Vogeltränke',6,600],['Blumenrondell',8,1800],['Pavillon',12,5200],['Bienenhaus',10,3000],['Goldenes Meerschwein',20,18000]];
-const PENLV=[1,1,2,4,7,11,15,20],BEDLV=[1,1,1,2,3,5,8,11],LIGA=[['Holzliga',0],['Bronzeliga',60],['Silberliga',160],['Goldliga',320],['Kristallliga',560],['Legendenliga',900]];
-const FEAT={2:['Dorfbrett: Lieferungen für den Lastwagen','people'],3:['Hofladen und Sammler','shop'],4:['Tagesaufgaben mit Schatztruhe','truhe'],5:['Zuchtschau mit Pokalen und Ligen','pokal'],6:['Bürsten: Tiere liefern Fellflocken','fell'],8:['Vierter Lieferplatz','people'],12:['Fünfter Lieferplatz','people'],16:['Sechster Lieferplatz','people']};
+const PENLV=[1,1,2,4,7,11,15,20],BEDLV=[1,1,1,2,3,5,8,11],LIGA=[['Holzliga',0],['Bronzeliga',60],['Silberliga',160],['Goldliga',320],['Kristallliga',560],['Legendenliga',900],['Diamantliga',1300],['Sternenliga',1800]];
+const FEAT={2:['Dorfbrett: Lieferungen für den Lastwagen','people'],3:['Hofladen und Sammler','shop'],4:['Tagesaufgaben mit Schatztruhe','truhe'],5:['Zuchtschau mit Pokalen und Ligen','pokal'],6:['Bürsten: Tiere liefern Fellflocken','fell'],8:['Vierter Lieferplatz','people'],12:['Fünfter Lieferplatz','people'],16:['Sechster Lieferplatz','people'],9:['Mehrfarbige Babys: nur durch Zucht','dna'],21:['Anbau: 1 Platz mehr in jedem Gehege','paw'],23:['Siebter Lieferplatz','people'],25:['Meisterernte: 1 Stück mehr je Beet','salat'],27:['Ein weiterer Kundenplatz','people'],30:['Zweiter Anbau für jedes Gehege','paw'],32:['Sechster Meisterstern für Gebäude','star'],35:['Meisterernte: noch 1 Stück mehr je Beet','salat'],38:['Achter Lieferplatz','people'],40:['Dritter Anbau für jedes Gehege','paw'],42:['Siebter Meisterstern für Gebäude','star'],45:['Doppelte Chance auf Fundstücke','klee'],50:['Legendenhof: +10 % auf alle Einnahmen','pokal']};
 function unlocks(l){const u=[];for(const k in IT)if(IT[k][2]==l&&l>1)u.push([k,IT[k][0]]);MA.forEach((m,i)=>m[1]==l&&u.push(['build',m[0]]));DEKO.forEach(d=>d[1]==l&&u.push(['star','Deko: '+d[0]]));PENLV.forEach((v,i)=>i>1&&v==l&&u.push(['paw',(i+1)+'. Gehege']));BEDLV.forEach((v,i)=>i>2&&v==l&&u.push(['salat',(i+1)+'. Beet']));if(PT.o[3]==l)u.push(['paw','Außengehege']);if(FEAT[l])u.push([FEAT[l][1],FEAT[l][0]]);if(l>20||!u.length)u.push(['coin','Dauerhaft +1 % auf alle Einnahmen']);return u}
-const lvlBonus=()=>{let n=0;for(let l=2;l<=S.lvl;l++)if(unlocks(l)[0][0]=='coin')n++;return n};
+const lvlBonus=()=>{let n=0;for(let l=2;l<=S.lvl;l++)if(unlocks(l).some(u=>u[0]=='coin'))n++;return n+(S.lvl>49?10:0)};
 const league=()=>LIGA.reduce((r,l,i)=>S.tro>=l[1]?i:r,0),bonus=()=>1+(S.deco.length*2+lvlBonus()+league()*3)/100,earn=n=>Math.round(n*bonus());
 /* Erfolge: [Name, Zähler, drei Ziele] */
-const ACH=[['Streichelprofi',c=>c.pet,[50,400,2000]],['Züchterherz',c=>c.birth,[5,30,120]],['Vermittler',c=>c.sold,[10,75,300]],['Grüner Daumen',c=>c.crop,[25,200,1000]],['Meister der Manufaktur',c=>c.made,[10,100,500]],['Lieferheld',c=>c.deliv,[5,50,250]],['Farbforscher',()=>Object.keys(S.dex).length,[12,26,46]],['Schaustar',c=>c.win,[1,10,40]],['Fellpfleger',c=>c.fell,[20,200,1000]],['Baumeister',()=>S.pens.length+S.ma.filter(Boolean).length+S.deco.length,[6,14,21]],['Dauergast',()=>S.day.n,[3,14,60]],['Seelenverwandt',()=>S.an.filter(a=>a.bond>=90).length,[1,4,10]]];
+const ACH=[['Streichelprofi',c=>c.pet,[50,400,2000]],['Züchterherz',c=>c.birth,[5,30,120]],['Vermittler',c=>c.sold,[10,75,300]],['Grüner Daumen',c=>c.crop,[25,200,1000]],['Meister der Manufaktur',c=>c.made,[10,100,500]],['Lieferheld',c=>c.deliv,[5,50,250]],['Farbforscher',()=>Object.keys(S.dex).length,[12,26,46]],['Schaustar',c=>c.win,[1,10,40]],['Fellpfleger',c=>c.fell,[20,200,1000]],['Baumeister',()=>S.pens.length+S.ma.filter(Boolean).length+S.deco.length,[6,14,21]],['Dauergast',()=>S.day.n,[3,14,60]],['Seelenverwandt',()=>S.an.filter(a=>a.bond>=90).length,[1,4,10]],['Farbkünstler',()=>Object.keys(S.dex).filter(k=>'bt'.includes(k[1])).length,[3,20,60]]];
 /* Tagesaufgaben */
 const DT=[['Streichle 20-mal','pet',20],['Ernte 8-mal','crop',8],['Beliefere 2 Kunden mit dem Lastwagen','deliv',2],['Stelle 5 Waren her','made',5],['Vermittle 2 Tiere','sold',2],['Fülle 4 Näpfe oder Tränken','feed',4],['Bürste 6 Fellflocken','fell',6],['Bekomme einen Wurf','birth',1]];
 const GIFT=[['coin',60],['klee',2],['brett',2],['coin',150],['nagel',2],['klee',4],['truhe',1]];
 const WEEK=[150,400,900,1700,2800,4300,6200,8500,11500,15000],WREW=[['coin',80],['brett',2],['klee',3],['nagel',2],['coin',250],['band',2],['klee',5],['truhe',1],['coin',600],['klee',12]];
-const THEME=[['Das schönste Langhaar',a=>pheno(a.sp,a.g).l],['Goldene Zeiten',a=>['gold','creme'].includes(pheno(a.sp,a.g).c)],['Pandas gesucht',a=>pheno(a.sp,a.g).c=='schwarz'&&pheno(a.sp,a.g).s<2],['Struppig und schick',a=>pheno(a.sp,a.g).r],['Seltene Farben',a=>['flieder','schiefer','weiss'].includes(pheno(a.sp,a.g).c)],['Schokoladenseite',a=>pheno(a.sp,a.g).c=='schoko'],['Beste Freunde',a=>a.bond>=60],['Hamster-Gala',a=>a.sp=='h'],['Meerschweinchen-Gala',a=>a.sp=='m']];
+const THEME=[['Das schönste Langhaar',a=>pheno(a.sp,a.g).l],['Goldene Zeiten',a=>['gold','creme'].includes(pheno(a.sp,a.g).c)],['Pandas gesucht',a=>pheno(a.sp,a.g).c=='schwarz'&&pheno(a.sp,a.g).s<2],['Struppig und schick',a=>pheno(a.sp,a.g).r],['Seltene Farben',a=>['flieder','schiefer','weiss'].includes(pheno(a.sp,a.g).c)],['Schokoladenseite',a=>pheno(a.sp,a.g).c=='schoko'],['Beste Freunde',a=>a.bond>=60],['Hamster-Gala',a=>a.sp=='h'],['Meerschweinchen-Gala',a=>a.sp=='m'],['Bunte Wunder',a=>!!pheno(a.sp,a.g).z]];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},weekId=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const RIV=['Hof Sonnenschein','Mühlentaler Nager','Villa Kunterfell','Die Rennmeeris','Hof Butterblume','Fellnasen-Farm','Haus Haselnuss','Zucht Löwenzahn'];
 const stored=()=>Object.keys(IT).reduce((s,k)=>s+(S.inv[k]||0),0),nm=k=>k=='coin'?'Münzen':k=='klee'?'Glücksklee':k=='truhe'?'Schatztruhe':MAT[k]||IT[k][0];
 /* Alte Spielstände ergänzen */
-function upgrade(){const d={klee:5,tro:0,cap:80,capn:0,ma:[],deco:[],del:[],stand:[{},{},{}],ach:{},show:null,day:{d:'',n:0,s:0,got:1,t:[],chest:0},wk:{id:'',x:0,g:0},mu:true,tm:Date.now(),cu:{},col:null,ver:'alt',tut:S.c.pet>0||S.lvl>1?99:-1};S.c.sow=S.c.sow||0;S.speed=1;for(const b of S.beds)if(b.c&&b.t>CROP[b.c][1])b.t=CROP[b.c][1];for(const k in d)if(S[k]===undefined)S[k]=d[k];for(const k in IT)S.inv[k]=S.inv[k]||0;for(const k in MAT)S.inv[k]=S.inv[k]||0;for(const k of['made','deliv','win','fell','show'])S.c[k]=S.c[k]||0;
+function upgrade(){const d={klee:5,tro:0,cap:80,capn:0,ma:[],deco:[],del:[],stand:[{},{},{}],ach:{},show:null,day:{d:'',n:0,s:0,got:1,t:[],chest:0},wk:{id:'',x:0,g:0},mu:true,tm:Date.now(),cu:{},col:null,ver:'alt',tut:S.c.pet>0||S.lvl>1?99:-1};S.c.sow=S.c.sow||0;S.speed=1;for(const b of S.beds)if(b.c&&b.t>CROP[b.c][1])b.t=CROP[b.c][1];for(const k in d)if(S[k]===undefined)S[k]=d[k];for(const k in IT)S.inv[k]=S.inv[k]||0;for(const k in MAT)S.inv[k]=S.inv[k]||0;for(const k of['made','deliv','win','fell','show','mix','tri'])S.c[k]=S.c[k]||0;
   if(S.cap<stored())S.cap=Math.ceil(stored()/20)*20;while(S.del.length<delMax())S.del.push(newDel());calendar()}
-const delMax=()=>S.lvl<2?0:S.lvl<8?3:S.lvl<12?4:S.lvl<16?5:6;
+const delMax=()=>S.lvl<2?0:S.lvl<8?3:S.lvl<12?4:S.lvl<16?5:S.lvl<23?6:S.lvl<38?7:8;
 function calendar(){const t=today(),D=S.day;if(D.d!=t){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');D.s=D.d==ys?D.s%7+1:D.d?Math.max(1,D.s):1;D.d=t;D.n++;D.got=0;D.chest=0;
     const p=DT.filter(q=>(q[1]!='deliv'||S.lvl>1)&&(q[1]!='made'||S.ma.some(Boolean))&&(q[1]!='fell'||S.lvl>5)).sort(()=>R()-.5).slice(0,3);D.t=p.map(q=>({i:DT.indexOf(q),b:S.c[q[1]],g:0}))}
   if(S.wk.id!=weekId())S.wk={id:weekId(),x:0,g:0}}
 const taskN=t=>Math.min(DT[t.i][2],S.c[DT[t.i][1]]-t.b);
 function add(k,n=1){if(k=='coin')S.coins+=n;else if(k=='klee')S.klee+=n;else if(k=='truhe'){const c=60+S.lvl*25;S.coins+=c;S.klee+=3;const m=pick(Object.keys(MAT));S.inv[m]+=2;toast(`Schatztruhe: ${c} Münzen, 3 Glücksklee, 2 ${MAT[m]}`)}else S.inv[k]+=n}
 const room=n=>{if(stored()+n<=S.cap)return true;toast('Das Lager ist voll. Verkaufe etwas oder baue die Scheune aus.');snd('no');return false};
-function luck(p=.07){if(R()<p){const k=R()<.12?'klee':pick(Object.keys(MAT));add(k,1);toast('Gefunden: '+(k=='klee'?'ein Glücksklee':MAT[k]));fly(k,2)}}
+function luck(p=.07){if(R()<p*(S.lvl>44?2:1)){const k=R()<.12?'klee':pick(Object.keys(MAT));add(k,1);toast('Gefunden: '+(k=='klee'?'ein Glücksklee':MAT[k]));fly(k,2)}}
 const has2=q=>Object.entries(q).every(([k,n])=>S.inv[k]>=n),take=q=>{for(const k in q)S.inv[k]-=q[k]};
 function newDel(){const can=Object.keys(IT).filter(k=>IT[k][2]<=S.lvl&&k!='hay'&&k!='grain'&&(CROPS.includes(k)||k=='fell'||MA.some((m,i)=>S.ma[i]&&m[4][k]))),q={},n=rnd(1,Math.min(3,1+(S.lvl/4|0)));let v=0;
   const good=can.filter(k=>!CROPS.includes(k)&&k!='fell');for(let i=0;i<n;i++){const k=i==0&&good.length&&R()<.75?pick(good):pick(can);if(q[k])continue;const m=CROPS.includes(k)||k=='fell'?rnd(2,3+Math.min(5,S.lvl/3|0)):rnd(1,1+Math.min(2,S.lvl/9|0));q[k]=m;v+=m*IT[k][1]}
   return{q,pay:Math.round(v*(1.25+R()*.35))+6,xp:Math.round(6+v*.28),k:rnd(0,KUND.length-1),b:R()<.22?pick([...Object.keys(MAT),'klee']):'',wait:0}}
-function newShow(){let i;do i=rnd(0,THEME.length-1);while(S.show&&i==S.show.i);S.show={i,t:7200,a:0,res:null}}
-function judge(a){const t=THEME[S.show.i][1](a)?34:0;return Math.round(t+Math.min(22,rarity(pheno(a.sp,a.g))*6)+a.bond*.22+a.mood*.1+a.health*.08+R()*12)}
+function newShow(){let i;do i=rnd(0,THEME.length-1);while(S.show&&i==S.show.i||i==9&&!S.c.mix);S.show={i,t:7200,a:0,res:null}}
+function judge(a){const t=THEME[S.show.i][1](a)?34:0;return Math.round(t+Math.min(22,rarity(pheno(a.sp,a.g))*6)+mixN(pheno(a.sp,a.g))*6+a.bond*.22+a.mood*.1+a.health*.08+R()*12)}
 /* Produktion, Verkaufsstand, Lieferungen und Schau laufen mit der Spielzeit weiter */
 function econ(dt,off){tradeStep(dt);
   S.ma.forEach((m,i)=>{if(!m)return;let t=dt;while(t>0&&m.q.length&&m.out.length<9){const j=m.q[0];if(j.t>t){j.t-=t;t=0}else{t-=j.t;m.q.shift();m.out.push(j.k);dirty=1;if(off)news.push(`${MA[i][0]}: ${IT[j.k][0]} fertig.`)}}});
@@ -188,7 +188,7 @@ function econ(dt,off){tradeStep(dt);
   if(S.lvl>4){if(!S.show)newShow();S.show.t-=dt;if(S.show.t<=0){newShow();dirty=1}}
   if(S.lvl>5)for(const a of S.an)if(adult(a)&&!a.sick)a.fl=Math.min(1,(a.fl||0)+dt/720)}
 [0,0,150,300,650,1300,2700,5200].forEach((v,i)=>PCOST[i]=v);
-const starCost=i=>Math.round([800,2400,6000,14000,30000][S.ma[i].st||0]*(.6+i*.2)/50)*50,mtime=(i,t)=>Math.round(t*(1-.1*(S.ma[i].st||0)));
+const starCost=i=>Math.round([800,2400,6000,14000,30000,60000,110000][S.ma[i].st||0]*(.6+i*.2)/50)*50,mtime=(i,t)=>Math.round(t*(1-.1*(S.ma[i].st||0)));
 const fluff=p=>inPen(p).filter(a=>a.fl>=1).reduce((s,a)=>s+(pheno(a.sp,a.g).l?2:1),0);
 const speed=t=>Math.max(1,Math.ceil(t/240));
 
@@ -205,8 +205,8 @@ const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;
 function Tinter(){const C=new Map(),B={},mk=(w,h)=>typeof OffscreenCanvas!='undefined'?new OffscreenCanvas(w,h):Object.assign(document.createElement('canvas'),{width:w,height:h});
   const px=(n,sx,sy,sw,sh,w,h)=>{const id=n+w+'x'+h;let q=C.get(id);if(q){C.delete(id);C.set(id,q);return q}q=(async()=>{const b=await createImageBitmap(B[n]),c=mk(w,h).getContext('2d',{willReadFrequently:true});c.imageSmoothingQuality='high';c.drawImage(b,sx,sy,sw||b.width,sh||b.height,0,0,w,h);b.close&&b.close();return c.getImageData(0,0,w,h)})();C.set(id,q);if(C.size>30)C.delete(C.keys().next().value);return q};
   return{blobs:b=>Object.assign(B,b),async run(j){let a,m,w=j.w,h=j.h,x0=0,y0=0;if(j.part=='p'){a=await px(j.k+'ps',40,58,490,413,w,h);m=await px(j.k+'pm',40,58,490,413,w,h)}else{const W=w*j.cols,H=h*j.rows;a=await px(j.k+j.part+'s',0,0,0,0,W,H);m=await px(j.k+j.part+'m',0,0,0,0,W,H);x0=j.f*w;y0=j.row*h}
-    const o=new ImageData(w,h),d=o.data,A=a.data,M=m.data,S=a.width,t=j.t,wh=j.s==1?0:j.s==0?1:-1;
-    for(let y=0;y<h;y++){let i=((y+y0)*S+x0)*4,k=y*w*4;for(let x=0;x<w;x++,i+=4,k+=4){const al=A[i+3];if(!al)continue;const b=M[i+2]/255,f=wh<0?b:b*(1-M[i+wh]/255),l=1+.12*Math.min(1,b*1.2);d[k]=A[i]*l*(1-f+f*t[0]);d[k+1]=A[i+1]*l*(1-f+f*t[1]);d[k+2]=A[i+2]*l*(1-f+f*t[2]);d[k+3]=al}}
+    const o=new ImageData(w,h),d=o.data,A=a.data,M=m.data,S=a.width,t=j.t,wh=j.s==1?0:j.s==0?1:-1,Q=j.q;
+    for(let y=0;y<h;y++){let i=((y+y0)*S+x0)*4,k=y*w*4;for(let x=0;x<w;x++,i+=4,k+=4){const al=A[i+3];if(!al)continue;const b=M[i+2]/255;if(Q){const r=M[i]/255,g=M[i+1]/255,u=(1-r)*(1-g),v=(1-r)*g,p=r*g,q=r*(1-g),l=1+.12*Math.min(1,b*1.2);for(let e=0;e<3;e++)d[k+e]=A[i+e]*l*(1-b+b*(u*Q[0][e]+v*Q[1][e]+p*Q[2][e]+q*Q[3][e]));d[k+3]=al;continue}const f=wh<0?b:b*(1-M[i+wh]/255),l=1+.12*Math.min(1,b*1.2);d[k]=A[i]*l*(1-f+f*t[0]);d[k+1]=A[i+1]*l*(1-f+f*t[1]);d[k+2]=A[i+2]*l*(1-f+f*t[2]);d[k+3]=al}}
     return createImageBitmap(o)}}}
 const BLOB={},wait=new Map();let tw=null,tm=null,mq=[],mb=false;
 function tintDone(id,b){const w=wait.get(id);wait.delete(id);if(w)w.forEach(f=>f(b));else b.close&&b.close()}
@@ -217,17 +217,19 @@ function startTint(){try{if(typeof OffscreenCanvas=='undefined')throw 0;const sr
     tw.onmessage=e=>{const m=e.data;if(m.up){ok=true;return}if(m.err)return fail();jobs.delete(m.id);tintDone(m.id,m.b)};tw.postMessage({blobs:BLOB})}catch(e){tw=null;toMain()}}
 function askTint(j,cb){const w=wait.get(j.id);if(w){w.push(cb);return}wait.set(j.id,[cb]);if(tw){tw.jobs.set(j.id,j);tw.postMessage(j)}else{mq.push(j);mainTint()}}
 const RGB=c=>[0,2,4].map(i=>parseInt(TINT[c].substr(i,2),16)/255);
+/* Zweite und dritte Farbe: vier Zonen (Körper, Front, Blesse, Gürtel) */
+const zones=p=>{if(!p.z)return;const c=RGB(p.c),z=RGB(p.z),y=p.z2&&RGB(p.z2),w=[1,1,1];return p.s==2?(y?[c,z,y,y]:[c,z,z,c]):p.s==1?(y?[c,y,z,z]:[c,z,w,w]):y?[c,w,z,y]:[c,w,z,z]};
 const coatKey=(sp,p)=>sp+(+p.l)+(+p.r),FW=252,FH=220,cache=new Map();
 /* Eingefärbte Einzelbilder zwischenspeichern; bis ein neues fertig ist, bleibt das letzte Bild des Tiers stehen */
 const CW=202,CHH=176;
-function frame(sp,p,f,row,b){const k=coatKey(sp,p),x=f>9,id=k+p.c+p.s+f+(x?'':row),c=cache.get(id);if(c){cache.delete(id);cache.set(id,c);return b.im=c}
-  if(!wait.has(id))askTint({id,k,part:x?'a':'',f:x?f-10:f,row:x?0:row,cols:x?4:8,rows:x?1:2,w:CW,h:CHH,s:p.s,t:RGB(p.c)},m=>{cache.set(id,m);if(cache.size>420){const[o,q]=cache.entries().next().value;cache.delete(o);q.close&&q.close()}});
+function frame(sp,p,f,row,b){const k=coatKey(sp,p),x=f>9,id=k+p.c+p.s+(p.z||'')+(p.z2||'')+f+(x?'':row),c=cache.get(id);if(c){cache.delete(id);cache.set(id,c);return b.im=c}
+  if(!wait.has(id))askTint({id,k,part:x?'a':'',f:x?f-10:f,row:x?0:row,cols:x?4:8,rows:x?1:2,w:CW,h:CHH,s:p.s,t:RGB(p.c),q:zones(p)},m=>{cache.set(id,m);if(cache.size>420){const[o,q]=cache.entries().next().value;cache.delete(o);q.close&&q.close()}});
   return b.im&&b.im.width?b.im:null}
-const art=(sp,p,cls,dark)=>{const w=cls=='big'?560:cls=='dx'?170:200,h=Math.round(w*540/640);return`<canvas class="${cls}" width="${w}" height="${h}" data-p="${sp},${p.c},${p.s},${+p.l},${+p.r}"></canvas>`};
+const art=(sp,p,cls,dark)=>{const w=cls=='big'?560:cls=='dx'?170:200,h=Math.round(w*540/640);return`<canvas class="${cls}" width="${w}" height="${h}" data-p="${sp},${p.c},${p.s},${+p.l},${+p.r},${p.z||''},${p.z2||''}"></canvas>`};
 const pic=(a,cls='pic')=>art(a.sp,pheno(a.sp,a.g),cls);
 const pcache=new Map();
-function paint(){document.querySelectorAll('canvas[data-p]:not([data-ok])').forEach(c=>{c.dataset.ok=1;const id='P'+c.dataset.p+c.width,q=pcache.get(id),put=m=>c.getContext('2d').drawImage(m,0,0);if(q)return put(q);const[sp,co,s,l,r]=c.dataset.p.split(',');
-  askTint({id,k:coatKey(sp,{l:+l,r:+r}),part:'p',w:c.width,h:c.height,s:+s,t:RGB(co)},m=>{if(!pcache.has(id)){if(pcache.size>140)pcache.clear();pcache.set(id,m)}put(m)})})}
+function paint(){document.querySelectorAll('canvas[data-p]:not([data-ok])').forEach(c=>{c.dataset.ok=1;const id='P'+c.dataset.p+c.width,q=pcache.get(id),put=m=>c.getContext('2d').drawImage(m,0,0);if(q)return put(q);const[sp,co,s,l,r,z,z2]=c.dataset.p.split(',');
+  askTint({id,k:coatKey(sp,{l:+l,r:+r}),part:'p',w:c.width,h:c.height,s:+s,t:RGB(co),q:zones({c:co,s:+s,z,z2})},m=>{if(!pcache.has(id)){if(pcache.size>140)pcache.clear();pcache.set(id,m)}put(m)})})}
 /* ---------- Spielstand ---------- */
 let S,cloud=null,sheet=null,dead=0;
 function mk(sp,sex,o={}){const a={id:S.nid++,sp,sex,name:freshName(sex),g:newG(),k:{},age:SP[sp].adult+rnd(100,4000),bond:12,mood:70,health:95,sick:false,preg:0,sire:null,rest:0,pen:0,anc:[],par:'',kids:0,pt:12,vit:1,...o};return a}
@@ -241,22 +243,22 @@ function fresh(){S={v:1,t:Date.now(),nid:1,coins:140,xp:0,lvl:1,speed:1,snd:true
 function newPen(type,id){return{id:id||S.pens.length+1,type,food:100,water:100,clean:100,up:{}}}
 const pen=id=>S.pens.find(p=>p.id==id),ani=id=>S.an.find(a=>a.id==id),inPen=p=>S.an.filter(a=>a.pen==p.id);
 const baby=a=>a.age<SP[a.sp].baby,adult=a=>a.age>=SP[a.sp].adult,senior=a=>a.age>SP[a.sp].life*.85;
-const space=p=>PT[p.type][1]-inPen(p).filter(a=>!baby(a)).length;
+const space=p=>PT[p.type][1]+(p.x||0)-inPen(p).filter(a=>!baby(a)).length;
 const stage=a=>baby(a)?'Baby':!adult(a)?'Jungtier':senior(a)?'Senior':'Erwachsen';
-function seen(a){const p=pheno(a.sp,a.g),ks=[a.sp+'c'+p.c+(p.c=='weiss'?2:p.s),a.sp+'f'+(+p.l)+(+p.r)];let nw=false;for(const k of ks)if(!S.dex[k]){S.dex[k]=1;nw=true}if(nw&&S.klee!==undefined)S.klee++;return nw}
+function seen(a){const p=pheno(a.sp,a.g),ks=[a.sp+'c'+p.c+(p.c=='weiss'?2:p.s),a.sp+'f'+(+p.l)+(+p.r)];if(p.z)ks.push(a.sp+'b'+p.c+'_'+p.z);if(p.z2)ks.push(a.sp+'b'+p.c+'_'+p.z2,a.sp+'t'+p.c);let nw=false;for(const k of ks)if(!S.dex[k]){S.dex[k]=1;nw=true}if(nw&&S.klee!==undefined)S.klee++;return nw}
 function trend(){S.trend={m:.85+R()*.4,h:.85+R()*.4,c:pick(Object.keys(COL))};S.trendT=900}
 function stock(){S.shop=[0,1,2].map(i=>{const sp=i==0?'m':i==1?'h':pick(['m','h']);return mk(sp,pick(['w','m']),{bond:5})});S.shopT=420}
-function rarity(p){return COL[p.c][2]*(p.c=='weiss'?1:[1.3,1.1,1][p.s])*(p.l?1.3:1)*(p.r?1.25:1)}
+function rarity(p){return [1,1.8,3][mixN(p)]*COL[p.c][2]*(p.c=='weiss'?1:[1.3,1.1,1][p.s])*(p.l?1.3:1)*(p.r?1.25:1)}
 function value(a){const p=pheno(a.sp,a.g);return Math.max(4,Math.round(SP[a.sp].price*rarity(p)*(.75+a.bond*.006)*(.5+a.health*.005)*(.9+a.mood*.002)*(senior(a)?.5:adult(a)?1:1.1)*(a.sick?.4:1)*S.trend[a.sp]*(S.trend.c==p.c?1.3:1)*bonus()))}
 const buyP=a=>Math.round(value(a)/bonus()*1.5);
 function newOrder(easy){const sp=pick(['m','h']),w={},n=easy?rnd(0,1):rnd(1,Math.min(3,1+(S.lvl/3|0))),pool=['c','s','l','sex','bond','r'].slice(0,easy?1:6);let f=1.3;
   const cs=S.lvl<3?['schwarz','gold','schoko']:S.lvl<6?['schwarz','gold','schoko','creme','schiefer']:Object.keys(COL);
   for(let i=0;i<n;i++){const k=pick(pool);if(k in w)continue;if(k=='c'){w.c=pick(cs);f*=COL[w.c][2]*1.15}if(k=='s'&&w.c!='weiss'){w.s=pick([0,1,2]);f*=1.3}if(k=='l'){w.l=R()<.5;f*=w.l?1.55:1.1}if(k=='r'){w.r=true;f*=1.5}if(k=='sex'){w.sex=pick(['w','m']);f*=1.12}if(k=='bond'){w.bond=pick([40,60]);f*=1.35}}
-  if(w.c=='weiss')delete w.s;return{sp,w,k:rnd(0,KUND.length-1),pay:Math.round(SP[sp].price*f*(.95+R()*.2)),wait:0}}
-function fits(a,o){const p=pheno(a.sp,a.g),w=o.w;return a.sp==o.sp&&!a.keep&&!baby(a)&&!a.sick&&!a.preg&&!senior(a)&&(!w.c||p.c==w.c)&&(w.s==null||p.s==w.s)&&(w.l==null||p.l==w.l)&&(!w.r||p.r)&&(!w.sex||a.sex==w.sex)&&(!w.bond||a.bond>=w.bond)}
-const wish=o=>{const w=o.w,t=[];if(w.c)t.push(COL[w.c][0]);if(w.s!=null)t.push(PAT[w.s]);if(w.l!=null)t.push(w.l?'Langhaar':'Kurzhaar');if(w.r)t.push(o.sp=='m'?'Rosette':'Satin');if(w.sex)t.push(w.sex=='w'?'Weibchen':'Männchen');if(w.bond)t.push('zutraulich ab '+w.bond);return t};
-const need=l=>Math.round(27+18*l**2.1);
-let ups=0;function xp(n){S.xp+=n;S.wk.x+=n;while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;S.coins+=20+S.lvl*10;S.klee+=2;ups=1;while(S.del.length<delMax())S.del.push(newDel());snd('lvl')}}
+  if(S.c.mix&&!easy&&R()<.22){w.m=S.c.tri&&R()<.35?2:1;f*=w.m>1?3.4:2;delete w.s}if(w.c=='weiss')delete w.s;return{sp,w,k:rnd(0,KUND.length-1),pay:Math.round(SP[sp].price*f*(.95+R()*.2)),wait:0}}
+function fits(a,o){const p=pheno(a.sp,a.g),w=o.w;return a.sp==o.sp&&!a.keep&&!baby(a)&&!a.sick&&!a.preg&&!senior(a)&&(!w.c||p.c==w.c)&&(w.s==null||p.s==w.s&&!(w.s==2&&p.z))&&(w.l==null||p.l==w.l)&&(!w.r||p.r)&&(!w.sex||a.sex==w.sex)&&(!w.bond||a.bond>=w.bond)&&(!w.m||mixN(p)>=w.m)}
+const wish=o=>{const w=o.w,t=[];if(w.m)t.push(w.m>1?'Dreifarbig':'Mehrfarbig');if(w.c)t.push(COL[w.c][0]);if(w.s!=null)t.push(PAT[w.s]);if(w.l!=null)t.push(w.l?'Langhaar':'Kurzhaar');if(w.r)t.push(o.sp=='m'?'Rosette':'Satin');if(w.sex)t.push(w.sex=='w'?'Weibchen':'Männchen');if(w.bond)t.push('zutraulich ab '+w.bond);return t};
+const need=l=>Math.round(l>20?27+18*20**2.1+(l-20)*450:27+18*l**2.1);
+let ups=0;function xp(n){S.xp+=n;S.wk.x+=n;while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;S.coins+=20+S.lvl*10;S.klee+=S.lvl%10?2:12;ups=1;while(S.del.length<delMax())S.del.push(newDel());snd('lvl')}}
 function pay(n){if(S.coins<n){toast('Dafür fehlen noch '+(n-S.coins)+' Münzen');snd('no');return false}S.coins-=n;return true}
 
 /* ---------- Simulation ---------- */
@@ -277,11 +279,11 @@ function step(dt,off){econ(dt,off);
       if(a.preg>0){a.preg-=dt;if(a.preg<=0)birth(a,off)}
       if(!off&&(a.health<=0||a.age>SP[a.sp].life))bye(a)}}}
 function birth(mo,off){const sp=SP[mo.sp],fa=mo.sire,n=rnd(...sp.lit),bs=[];mo.preg=0;mo.rest=sp.rest;let nw=0;
-  for(let i=0;i<n;i++){const sex=pick(['w','m']),b=mk(mo.sp,sex,{g:cross(mo.g,fa.g),age:0,bond:18+mo.bond*.12,pen:mo.pen,anc:[...new Set([mo.id,fa.id,...mo.anc.slice(0,2),...fa.anc.slice(0,2)])],par:mo.name+' und '+fa.name,vit:fa.rel?.55:1,health:fa.rel?60:95});
-    S.an.push(b);bs.push(b);if(seen(b))nw++;
+  for(let i=0;i<n;i++){const sex=pick(['w','m']),b=mk(mo.sp,sex,{g:mixG(mo.sp,cross(mo.g,fa.g),mo.g,fa.g),age:0,bond:18+mo.bond*.12,pen:mo.pen,anc:[...new Set([mo.id,fa.id,...mo.anc.slice(0,2),...fa.anc.slice(0,2)])],par:mo.name+' und '+fa.name,vit:fa.rel?.55:1,health:fa.rel?60:95});
+    S.an.push(b);bs.push(b);const mz=mixN(pheno(b.sp,b.g));if(mz){S.c.mix++;if(mz>1)S.c.tri++}if(seen(b))nw++;
     for(const q of[mo,ani(fa.id)])if(q){const vb=visible(b.g),vq=visible(q.g);for(const l in FREQ)if(vb[l]&&vq[l]&&!has(b.g,l))q.k[l]=2}}
   const f=ani(fa.id);if(f)f.kids+=n;mo.kids+=n;mo.sire=null;S.c.birth++;xp(8*n+nw*6);dirty=1;
-  if(off)news.push(`${mo.name} hat ${n} Babys bekommen.`);else{toast(`${mo.name} hat ${n} Babys!${nw?' Neue Variante entdeckt!':''}`);snd('lvl')}}
+  if(off)news.push(`${mo.name} hat ${n} Babys bekommen.`);else{toast(`${mo.name} hat ${n} Babys!${nw?' Neue Variante entdeckt!':''}`);if(bs.some(b=>b.g.z))toast('Mehrfarbiger Nachwuchs: '+[...new Set(bs.filter(b=>b.g.z).map(b=>cname(pheno(b.sp,b.g))))].join(', '));snd('lvl')}}
 function bye(a){S.an=S.an.filter(x=>x!=a);S.mem.unshift({n:a.name,sp:a.sp,g:a.g,h:Math.round(a.age/360)/10,k:a.kids,b:Math.round(a.bond),old:a.age>SP[a.sp].life});S.mem=S.mem.slice(0,60);byes.push(S.mem[0]);dirty=1}
 let dirty=1,news=[],byes=[];
 
@@ -384,7 +386,7 @@ function scene(now,dt){
   if(now-flags.t>400||now<flags.t)flags={t:now,ok:nCust()||nCol(),del:nDel(),sold:S.stand.some(q=>q.sold)};
   for(const{p,i,as}of pens){const[x,y]=PENP[i];if(!inV(x,y,480))continue;let n=0;for(const[a,b]of as){if(!baby(a))n++;if(b.sx)hits.push([b.sx,b.sy,b.r,'open:animal:'+a.id])}const bb=as.length-n;
     const nd=NEED.filter(([k])=>p[k]<40);if(S.lvl>5&&fluff(p)>1)nd.push(['fell','brush']);nd.forEach(([k,act],j)=>bubble(x+(j-(nd.length-1)/2)*112,y-235,k=='fell'?'fell':k=='food'?SP[PT[p.type][2]].feed:k,'tend:'+p.id,k!='fell'&&p[k]<18,now,j+i));
-    label(`${n}/${PT[p.type][1]}${bb?' +'+bb:''}`,x,y+150,30)}
+    label(`${n}/${PT[p.type][1]+(p.x||0)}${bb?' +'+bb:''}`,x,y+150,30)}
   S.beds.forEach((b,i)=>{const[x,y]=BEDP[i];if(b.c&&b.t>0&&inV(x,y,90)){stamp('bd'+b.c,70,70,t=>{t.fillStyle='#fffdf5';t.strokeStyle='#c98a4b';t.lineWidth=4;t.beginPath();t.arc(0,0,30,0,7);t.fill();t.stroke();icoOn(t,b.c,0,0,44)},x,y-38);label(T(b.t),x,y+14,26)}});
   if(flags.ok)bubble(1320,890,'people','open:orders',false,now,3);
   S.ma.forEach((m,i)=>{if(m&&m.out.length)bubble(MAP[i][0],MAP[i][1]-(i==0||i==4?285:330),m.out[0],'tapma:'+i,false,now,i)});if(flags.del)bubble(TRK[0]-20,TRK[1]-150,'coin','open:deliv',false,now,2);if(S.lvl>4&&S.show&&!S.show.res)bubble(2700,2220,'pokal','open:show',false,now,1);if(flags.sold)bubble(1660,760,'coin','cashmap',false,now,4)}
@@ -426,13 +428,13 @@ const V={
   <h3>Bewohner</h3>${as.map(a=>card(a,'open:animal:'+a.id)).join('')||'<p>Noch leer. Auf dem Markt gibt es Tiere.</p>'}<h3>Ausstattung</h3>${upsOf(p).map(u=>`<div class="row"><div><b>${UP[u][0]}</b><small>${UP[u][2]}</small></div>${p.up[u]?'<b>Gebaut</b>':`<button class="b" data-a="up:${id}:${u}">${M(UP[u][1])}</button>`}</div>`).join('')}`]},
  animal(id){const a=ani(id);if(!a)return V.animals();const k=known(a),p=pheno(a.sp,a.g),full=Object.values(k).every(v=>v==2),sp=SP[a.sp];
   return[esc(a.name),`<div id="pet" data-id="${id}">${pic(a,'big')}<p>Mit dem Finger streicheln</p></div>
-  <p>${sex(a)} ${sp.n}, ${stage(a)}. <span class="tag">${COL[p.c][0]}</span>${p.c=='weiss'?'':`<span class="tag">${PAT[p.s]}</span>`}<span class="tag">${coat(a.sp,p)}</span></p>
+  <p>${sex(a)} ${sp.n}, ${stage(a)}. <span class="tag">${cname(p)}</span>${p.c=='weiss'&&!p.z?'':`<span class="tag">${pname(p)}</span>`}<span class="tag">${coat(a.sp,p)}</span></p>
   ${bar('Bindung',()=>a.bond,'#f0506e')}${bar('Stimmung',()=>a.mood,'#ffb52e')}${bar('Gesundheit',()=>a.health,'#6cb83c')}
   ${a.preg>0?`<p>${I('heart')} Trächtig, noch ${live(()=>T(a.preg))}</p>`:!adult(a)?`<p>Ausgewachsen in ${live(()=>T(sp.adult-a.age))}</p>`:senior(a)?'<p>Im Ruhestand: züchtet nicht mehr und genießt eure Zeit.</p>':''}
   <div class="btns">${['salat','karotte','kraut'].map(c=>`<button class="b g" data-a="treat:${id}:${c}" ${S.inv[c]?'':'disabled'}>${I(c)} ${CROP[c][0]} (${S.inv[c]})</button>`).join('')}</div>
   ${a.sick?`<button class="b r" style="width:100%" data-a="vet:${id}">${I('med')} Tierarzt ${M(S.med?12:25)}</button>`:''}
   <div class="btns"><button class="b" data-a="open:mate:${id}" ${adult(a)&&!senior(a)&&!a.preg&&!a.rest&&!a.sick?'':'disabled'}>${I('heart')} ${a.rest>0?'Erholt sich':'Verpaaren'}</button><button class="b w" data-a="open:move:${id}">Umsetzen</button><button class="b w" data-a="open:name:${id}">Umbenennen</button><button class="b r" data-a="open:sell:${id}" ${baby(a)||a.preg>0?'disabled':''}>Verkaufen ${M(value(a))}</button></div>
-  <h3>Gene</h3><div class="gen">${Object.keys(FREQ).map(l=>{const L=l=='R'?(a.sp=='m'?['Struktur','Rosette','glatt']:['Struktur','matt','Satin']):LOC[l],n=k[l],c=x=>x?l:l.toLowerCase();return`<div><b>${n==2?c(a.g[l][0])+' '+c(a.g[l][1]):n?l+' ?':'? ?'}</b>${L[0]}: ${l} ${L[1]}, ${l.toLowerCase()} ${L[2]}</div>`}).join('')}</div>
+  <h3>Gene</h3><div class="gen">${Object.keys(FREQ).map(l=>{const L=l=='R'?(a.sp=='m'?['Struktur','Rosette','glatt']:['Struktur','matt','Satin']):LOC[l],n=k[l],c=x=>x?l:l.toLowerCase();return`<div><b>${n==2?c(a.g[l][0])+' '+c(a.g[l][1]):n?l+' ?':'? ?'}</b>${L[0]}: ${l} ${L[1]}, ${l.toLowerCase()} ${L[2]}</div>`}).join('')}${mixGene(a)}</div>
   ${full?'<p>Alle Gene bekannt.</p>':`<button class="b" style="margin-top:12px" data-a="test:${id}">${I('dna')} Gentest ${M(S.lab?10:30)}</button>`}<p>${a.par?'Eltern: '+esc(a.par)+'. ':''}Nachkommen: ${a.kids}.${a.vit<1?' Schwächliche Gesundheit durch Inzucht.':''}</p>`]},
  animals(){return['Eure Tiere',tabs([['animals','Tiere'],['book','Zuchtbuch'],['show','Zuchtschau',S.lvl>4&&S.show&&!S.show.res?1:0]],'animals')+S.pens.map(p=>`<h3>${PT[p.type][0]} ${p.id}</h3>`+(inPen(p).map(a=>card(a,'open:animal:'+a.id)).join('')||'<p>Leer</p>')).join('')]},
  mate(id){const a=ani(id),c=S.an.filter(b=>b.sp==a.sp&&b.sex!=a.sex&&adult(b)&&!senior(b)&&!b.preg&&!b.rest&&!b.sick);return['Partner für '+esc(a.name),`<p>Die Prognose nutzt nur bekannte Gene. Gentests machen sie genauer.</p>`+(c.map(b=>card(b,`mate:${id}:${b.id}`,b.bond<15||a.bond<15?'':'<span class="b">Wählen</span>')+(b.bond<15||a.bond<15?`<p><b>${esc(b.bond<15?b.name:a.name)} braucht erst mehr Vertrauen: streicheln bis Bindung 15.</b></p>`:'')+`<div>${forecast(a,b)}${related(a,b)?'<p><b>Verwandt!</b> Die Babys werden schwächlich.</p>':''}</div>`).join('')||'<p>Kein passender Partner da. Er muss erwachsen, gesund und vom anderen Geschlecht sein. Schau auf dem Markt.</p>')]},
@@ -447,7 +449,7 @@ const V={
   <h3>Tiere kaufen</h3><p>Neue Tiere in ${live(()=>T(S.shopT))}</p>${S.shop.map((a,i)=>`<div class="row">${pic(a)}<div><b>${esc(a.name)}</b> ${sex(a)}<small>${SP[a.sp].n}</small><small>${looks(a)}</small></div><button class="b" data-a="buy:${i}">${M(buyP(a))}</button></div>`).join('')||'<p>Ausverkauft.</p>'}`]},
  build(){const n=S.pens.length,c=PCOST[n];return['Bauen',`<h3>${n<8&&S.lvl<PENLV[n]?`Nächstes Gehege ab Level ${PENLV[n]}`:'Neues Gehege'}</h3>${n>7?'<p>Alle Bauplätze sind belegt.</p>':Object.entries(PT).map(([k,t])=>`<div class="row"><div><b>${t[0]}</b><small>${t[1]} Plätze für ${SP[t[2]].n}${k=='h'?', jeder mit eigenem Abteil':''}${k=='o'?', macht besonders glücklich':''}</small></div>${S.lvl<t[3]?`<b>ab Level ${t[3]}</b>`:`<button class="b" data-a="pen:${k}">${M(Math.round(c*t[4]))}</button>`}</div>`).join('')}
   <h3>Hof</h3><div class="row"><div><b>Weiteres Beet</b><small>${S.beds.length} von 8</small></div>${S.beds.length<8?`<button class="b" data-a="addbed">${M(60*(S.beds.length-2))}</button>`:'<b>Fertig</b>'}</div><p>Laufräder, Häuser und Automaten baut ihr direkt im jeweiligen Gehege.</p>`]},
- book(){const all=['m','h'].map(sp=>{const cs=Object.keys(COL).flatMap(c=>c=='weiss'?[[c,2]]:[2,1,0].map(s=>[c,s])),f=[[0,0],[0,1],[1,0],[1,1]],n=Object.keys(S.dex).filter(k=>k[0]==sp).length;
+ book(){const all=['m','h'].map(sp=>{const cs=Object.keys(COL).flatMap(c=>c=='weiss'?[[c,2]]:[2,1,0].map(s=>[c,s])),f=[[0,0],[0,1],[1,0],[1,1]],n=Object.keys(S.dex).filter(k=>k[0]==sp&&!'bt'.includes(k[1])).length;
    return`<h3>${SP[sp].n}: ${n} von ${cs.length+4} entdeckt</h3><div class="dex">${cs.map(([c,s])=>{const y=S.dex[sp+'c'+c+s];return`<div class="${y?'':'no'}">${art(sp,{c,s,l:false,r:false},'dx',!y)}<br>${y?COL[c][0]+(c=='weiss'?'':' '+PAT[s]):'Unbekannt'}</div>`}).join('')}${f.map(([l,r])=>{const y=S.dex[sp+'f'+l+r],p={c:'gold',s:2,l:!!l,r:!!r};return`<div class="${y?'':'no'}">${art(sp,p,'dx',!y)}<br>${y?coat(sp,p):'Unbekanntes Fell'}</div>`}).join('')}</div>`}).join('');
   return['Zuchtbuch',tabs([['animals','Tiere'],['book','Zuchtbuch'],['show','Zuchtschau',S.lvl>4&&S.show&&!S.show.res?1:0]],'book')+all+`<h3>Erinnerungswiese</h3>${S.mem.map(m=>`<div class="row">${art(m.sp,pheno(m.sp,m.g),'pic')}<div><b>${esc(m.n)}</b><small>${m.old?'Hatte ein langes Leben':'Wurde schwer krank'}, ${m.k} Nachkommen, Bindung ${m.b}</small></div></div>`).join('')||'<p>Hier blühen später Blumen für Tiere, von denen ihr Abschied genommen habt.</p>'}`]},
  bed(i){return['Was wollt ihr säen?',Object.entries(CROP).map(([k,c])=>`<button class="row" data-a="sow:${i}:${k}">${I(k)}<div><b>${c[0]}</b><small>${T(c[1])}, Ernte: ${c[2]}. ${k=='kraut'?'Heilt kranke Tiere.':k=='karotte'?'Lieblingssnack, viel Bindung.':'Schneller Snack.'}</small></div><span class="b">${M(c[3])}</span></button>`).join('')]},
@@ -517,7 +519,7 @@ Object.assign(V,{
  deliv(){return['Aufträge',kt('deliv')+(S.lvl<2?'<p>Ab Level 2 bestellt das Dorf Waren.</p>':S.del.map((o,i)=>o.wait>0?`<div class="row"><div>Nächste Bestellung in ${live(()=>T(o.wait))}</div><button class="b w" data-a="fast:del:${i}">${klee(1)}</button></div>`:`<div class="row"><img class="kd" src="img/k${o.k}.webp" alt=""><div><b>${KUND[o.k][0]}</b><div>${need2(o.q)}</div><small>${earn(o.pay)} Münzen, ${o.xp} Erfahrung${o.b?' und 1 '+nm(o.b):''}</small><div class="two"><button class="b g" data-a="ship:${i}" ${has2(o.q)?'':'disabled'}>Liefern</button><button class="b w" data-a="dskip:${i}">Ablehnen</button></div></div></div>`).join(''))]},
  mach(i){const m=S.ma[i],d=MA[i];if(!m)return V.works();const n=m.q.length;return[d[0],`<div class="slots">${m.out.map(k=>`<div class="ok">${I(k)}<small>Fertig</small></div>`).join('')}${m.q.map((j,x)=>`<div>${I(j.k)}<small>${x?'wartet':live(()=>T(j.t))}</small></div>`).join('')}${[...Array(Math.max(0,m.s-n))].map(()=>'<div class="em"><small>frei</small></div>').join('')}</div>
   <div class="btns">${m.out.length?`<button class="b g" data-a="coll:${i}">Einsammeln</button>`:''}${n?`<button class="b w" data-a="fast:ma:${i}">Sofort fertig ${klee(speed(m.q[0].t))}</button>`:''}${m.s<6?`<button class="b" data-a="slot:${i}">Mehr Platz ${klee(m.s*3)}</button>`:''}</div>
-  <div class="row"><div><b>Meisterstufe</b> <span class="st">${[0,1,2,3,4].map(n=>`<img src="img/i-star.webp" alt="" class="${n<(m.st||0)?'':'no'}">`).join('')}</span><small>Jeder Stern: 10 % schneller</small></div>${(m.st||0)<5?`<button class="b" data-a="mstar:${i}">${M(starCost(i))}</button>`:'<b>Meister!</b>'}</div><h3>Herstellen</h3>${Object.entries(d[4]).map(([k,[t,q,c]])=>IT[k][2]>S.lvl&&k!='hay'&&k!='grain'?`<div class="row off">${I(k)}<div><b>${IT[k][0]}</b></div>${lock(IT[k][2])}</div>`:`<div class="row">${I(k)}<div><b>${c>1?c+' ':''}${IT[k][0]}</b><small>${T(mtime(i,t))}, im Lager: ${S.inv[k]}</small><div>${need2(q)}</div></div><button class="b g" data-a="make:${i}:${k}" ${has2(q)&&n<m.s?'':'disabled'}>Los</button></div>`).join('')}`]},
+  <div class="row"><div><b>Meisterstufe</b> <span class="st">${[...Array(starMax()).keys()].map(n=>`<img src="img/i-star.webp" alt="" class="${n<(m.st||0)?'':'no'}">`).join('')}</span><small>Jeder Stern: 10 % schneller</small></div>${(m.st||0)<starMax()?`<button class="b" data-a="mstar:${i}">${M(starCost(i))}</button>`:'<b>Meister!</b>'}</div><h3>Herstellen</h3>${Object.entries(d[4]).map(([k,[t,q,c]])=>IT[k][2]>S.lvl&&k!='hay'&&k!='grain'?`<div class="row off">${I(k)}<div><b>${IT[k][0]}</b></div>${lock(IT[k][2])}</div>`:`<div class="row">${I(k)}<div><b>${c>1?c+' ':''}${IT[k][0]}</b><small>${T(mtime(i,t))}, im Lager: ${S.inv[k]}</small><div>${need2(q)}</div></div><button class="b g" data-a="make:${i}:${k}" ${has2(q)&&n<m.s?'':'disabled'}>Los</button></div>`).join('')}`]},
  works(){return['Bauen',bt('works')+MA.map((m,i)=>`<div class="row"><img class="bp" src="img/M${i+1}${i==1||i==2?'v2':''}.webp" alt=""><div><b>${m[0]}</b><small>${m[3]}</small></div>${S.ma[i]?`<button class="b w" data-a="open:mach:${i}">Öffnen</button>`:S.lvl<m[1]?lock(m[1]):`<button class="b" data-a="bma:${i}">${M(m[2])}</button>`}</div>`).join('')+`<h3>Hof</h3>${[['med','Pflegestation','Tierarzt kostet nur noch die Hälfte',280],['lab','Genlabor','Gentest für 10 statt 30 Münzen',350]].map(([k,t,d,m])=>`<div class="row">${I(k=='med'?'med':'dna')}<div><b>${t}</b><small>${d}</small></div>${S[k]?'<b>Gebaut</b>':`<button class="b" data-a="glob:${k}:${m}">${M(m)}</button>`}</div>`).join('')}`]},
  deko(){return['Bauen',bt('deko')+`<p>Jede Deko steht auf dem Hof und bringt dauerhaft <b>+2 % auf alle Einnahmen</b>.</p>${DEKO.map((d,i)=>`<div class="row"><img class="bp" src="img/d${i}.webp" alt=""><div><b>${d[0]}</b></div>${S.deco.includes(i)?'<b>Steht</b>':S.lvl<d[1]?lock(d[1]):`<button class="b" data-a="bdeko:${i}">${M(d[2])}</button>`}</div>`).join('')}`]},
  log(){const n=S.capn+1,q={brett:n+1,nagel:n+1,band:n+1};return['Scheune',`${prog(stored(),S.cap,'#ffb52e')}<div class="inv">${Object.keys(IT).filter(k=>S.inv[k]).map(k=>`<div>${I(k)}<b>${S.inv[k]}</b><small>${IT[k][0]}</small></div>`).join('')}</div><h3>Baumaterial</h3><div class="inv">${Object.keys(MAT).map(k=>`<div>${I(k)}<b>${S.inv[k]}</b><small>${MAT[k]}</small></div>`).join('')}</div><p>Material findet ihr beim Ernten, Ausmisten, Einsammeln und in Lieferungen.</p><div class="row"><div><b>Ausbau auf ${S.cap+25} Plätze</b><div>${need2(q)}</div></div><button class="b g" data-a="cap" ${has2(q)?'':'disabled'}>Ausbauen</button></div>`]},
@@ -529,7 +531,7 @@ Object.assign(V,{
 {const o=V.orders,m=V.market,b=V.build,g=V.settings,a=V.animal;V.orders=()=>['Aufträge',kt('orders')+o()[1]];V.market=()=>['Markt',mt('market')+m()[1]];V.build=()=>['Bauen',bt('build')+b()[1]];
  V.settings=()=>{const r=g();r[1]=r[1].replace('<div class="btns">',`<div class="btns"><button class="b w" data-a="mus">Musik ${S.mu?'an':'aus'}</button>`);return r};
  V.animal=id=>{const r=a(id),x=ani(id);if(!x)return r;const rk=Math.min(5,Math.floor(x.bond/20)),fast=x.preg>0?['preg',x.preg]:!adult(x)?['grow',SP[x.sp].adult-x.age]:null;r[1]=r[1].replace(/<div class="btns">[\s\S]*?<\/div>/,`<p class="hr">${[1,2,3,4,5].map(n=>`<img src="img/i-heart.webp" alt="" class="${n<=rk?'':'no'}">`).join('')} ${['Fremd','Bekannt','Vertraut','Freunde','Beste Freunde','Seelenverwandt'][rk]}</p>${fast?`<button class="b w" style="width:100%" data-a="fast:${fast[0]}:${id}">Beschleunigen ${klee(speed(fast[1]))}</button>`:''}<h3>Snacks</h3><div class="btns sn">${Object.keys(IT).filter(k=>IT[k][3]&&S.inv[k]).map(k=>`<button class="b g" data-a="treat:${id}:${k}" aria-label="${IT[k][0]}">${I(k)} ${S.inv[k]}</button>`).join('')||'<p>Keine Snacks im Lager.</p>'}</div>`);return r}}
-V.bed=i=>['Aussaat',CROPS.map(k=>{const c=CROP[k];return IT[k][2]>S.lvl?`<div class="row off">${I(k)}<div><b>${c[0]}</b></div>${lock(IT[k][2])}</div>`:`<button class="row" data-a="sow:${i}:${k}">${I(k)}<div><b>${c[0]}</b><small>${T(c[1])}, Ernte: ${c[2]}, im Lager: ${S.inv[k]}</small></div><span class="b">${M(c[3])}</span></button>`}).join('')];
+V.bed=i=>['Aussaat',CROPS.map(k=>{const c=CROP[k];return IT[k][2]>S.lvl?`<div class="row off">${I(k)}<div><b>${c[0]}</b></div>${lock(IT[k][2])}</div>`:`<button class="row" data-a="sow:${i}:${k}">${I(k)}<div><b>${c[0]}</b><small>${T(c[1])}, Ernte: ${yld(k)}, im Lager: ${S.inv[k]}</small></div><span class="b">${M(c[3])}</span></button>`}).join('')];
 /* ---------- Neue Aktionen ---------- */
 const FX=['coin','klee','brett','nagel','band'];
 Object.assign(A,{
@@ -545,7 +547,7 @@ Object.assign(A,{
  make(i,k){const m=S.ma[i],[t,q]=MA[i][4][k];if(m.q.length>=m.s||!has2(q))return;take(q);m.q.push({k,t:mtime(i,t)});snd('pop');re()},
  coll(i){const m=S.ma[i];let n=0;while(m.out.length){const k=m.out[0],c=MA[i][4][k][2];if(stored()+c>S.cap){room(c);break}m.out.shift();S.inv[k]+=c;S.c.made++;n++;xp(3+Math.round(IT[k][1]*c*.14));fly(k,2)}if(n){snd('pop');luck(.1)}re()},
  tapma(i){S.ma[i]?S.ma[i].out.length?A.coll(i):open('mach',i):open('works')},
- mstar(i){const m=S.ma[i];if((m.st||0)>4||!pay(starCost(i)))return;m.st=(m.st||0)+1;xp(25*m.st);fly('star',8);snd('lvl');re()},
+ mstar(i){const m=S.ma[i];if((m.st||0)>=starMax()||!pay(starCost(i)))return;m.st=(m.st||0)+1;xp(25*m.st);fly('star',8);snd('lvl');re()},
  slot(i){const m=S.ma[i],c=m.s*3;if(m.s>5||!payK(c))return;m.s++;snd('lvl');re()},
  sslot(){if(S.stand.length<6&&payK(S.stand.length*2)){S.stand.push({});re()}},
  cash(i){const s=S.stand[i];if(!s.sold)return;S.coins+=s.p;xp(2+Math.round(s.p*.05));S.stand[i]={};fly('coin',6);snd('coin');re()},
@@ -555,7 +557,7 @@ Object.assign(A,{
  brush(id){const p=pen(id),n=fluff(p);if(!n||!room(n))return;for(const a of inPen(p))if(a.fl>=1){a.fl=0;a.bond=cl(a.bond+1)}S.inv.fell+=n;S.c.fell+=n;xp(n*2);fly('fell',Math.min(8,n+1));snd('pop');luck(.05);re()},
  enter(id){const a=ani(id),w=S.show;if(!a||w.res)return;const L=league(),me=judge(a),rs=RIV.slice().sort(()=>R()-.5).slice(0,4).map(n=>[n,Math.round(34+L*7+R()*(26+L*2)),0]);rs.push([a.name,me,1]);rs.sort((x,y)=>y[1]-x[1]||y[2]-x[2]);const pl=rs.findIndex(r=>r[2]),tr=[14,8,3,0,-3][pl],c=earn([120,70,40,20,10][pl]*(1+S.lvl*.12));S.tro=Math.max(0,S.tro+tr);S.coins+=c;S.c.show++;if(pl==0){S.c.win++;S.klee+=2}xp([40,25,15,8,5][pl]);a.mood=cl(a.mood+10);w.res=rs;w.txt=`Platz ${pl+1} für ${esc(a.name)}: ${c} Münzen, ${tr>0?'+':''}${tr} Pokale${pl==0?' und 2 Glücksklee':''}.${league()>L?' Ihr seid aufgestiegen!':''}`;snd(pl<2?'lvl':'pop');fly(pl<3?'pokal':'heart',8);re()},
  mus(){S.mu=!S.mu;music();re()},
- bed(i){const b=S.beds[i];if(!b.c)return open('bed',i);if(b.t>0)return open('grow',i);const n=CROP[b.c][2];if(!room(n))return;S.inv[b.c]+=n;S.c.crop++;xp(2+Math.round(CROP[b.c][1]/100));fly(b.c);snd('pop');luck();const k=b.c;S.beds[i]={last:k};re()},
+ bed(i){const b=S.beds[i];if(!b.c)return open('bed',i);if(b.t>0)return open('grow',i);const n=yld(b.c);if(!room(n))return;S.inv[b.c]+=n;S.c.crop++;xp(2+Math.round(CROP[b.c][1]/100));fly(b.c);snd('pop');luck();const k=b.c;S.beds[i]={last:k};re()},
  sow(i,k){if(S.beds[i].c||IT[k][2]>S.lvl||!pay(CROP[k][3]))return;S.beds[i]={c:k,t:CROP[k][1]};S.c.sow=(S.c.sow||0)+1;snd('pop');const nx=S.beds.findIndex(b=>!b.c);if(nx>=0)open('bed',nx);else closeS();re()},
  treat(id,k){const a=ani(id);if(!S.inv[k]||!IT[k][3])return;S.inv[k]--;a.bond=cl(a.bond+IT[k][3]);a.mood=cl(a.mood+10);if(k=='kraut'||k=='keks'){a.health=cl(a.health+45);if(a.sick&&a.health>50){a.sick=false;toast(a.name+' ist wieder gesund')}}fly('heart',5);snd(a.sp=='m'?'squeak':'hsq');xp(2);re()}
 });
@@ -574,7 +576,7 @@ NAMES.w='Flocke Mila Nugget Pünktchen Rosine Luna Krümel Zimt Emmi Bella Kiwi 
 NAMES.m='Balu Knopf Oskar Pepper Fritz Keks Bruno Muffin Paule Toffee Filou Anton Mogli Sparky Karlo Waldi Pumba Rudi Theo Emil Hugo Otto Carlo Gustav Albert Ferdinand Leopold Konrad Kasimir Balthasar Benno Bertil Bosse Lasse Ole Fiete Hinnerk Knut Sven Thor Odin Loki Ragnar Leif Eddie Freddie Teddy Buddy Charlie Harley Rocky Rambo Tyson Spike Rusty Dusty Lucky Happy Smokey Shadow Ghost Ninja Samurai Sumo Taro Kenji Bonsai Wasabi Sushi Ramen Mochi Pesto Pasta Risotto Gnocchi Lasagne Cannelloni Ravioli Espresso Kakao Latte Mocca Kaffee Brownie Donut Bagel Krapfen Zwieback Pumpernickel Laib Butterkeks Lebkuchen Printe Spekulatius Dominostein Krokant Kümmel Pfeffer Dill Schnittlauch Radieschen Rettich Brokkoli Kohlrabi Kürbis Spargel Zwiebel Knolle Kartoffel Erbse Linse Bohne Haselnuss Pistazie Cashew Pekan Mais Hafer Dinkel Malz Hopfen Moritz Max Michel Pauli Poldi Schorsch Sepp Xaver Alois Vinzenz Korbinian Quirin Ludwig Heinrich Wilhelm Friedrich Johann Amadeus Mozart Beethoven Strauss Schubert Vivaldi Picasso Rembrandt Einstein Newton Galileo Kepler Kopernikus Darwin Humboldt Kolumbus Magellan Marco Merlin Gandalfo Zauberer Pirat Kapitän Matrose Admiral General Major Baron Graf König Kaiser Prinz Ritter Räuber Schlingel Lümmel Racker Frechdachs Wirbelwind Blitz Donner Komet Meteor Orion Jupiter Saturn Pluto Neptun Mars Apollo Zeus Hermes Herkules Hektor Achilles Cäsar Nero Brutus Tiger Leo Bär Wolf Fuchs Dachs Iltis Biber Otter Igel Murmeltier Zottel Strubbel Struppi Borste Pinsel Mopp Puschel Bommel Pompom Stups Schnauze Pfötchen Flitzer Turbo Rakete Bolle Kugelblitz Moppel'.split(' ');
 function freshName(sex){const used=new Set([...S.an,...(S.shop||[]).filter(Boolean),...S.mem.slice(0,20).map(m=>({name:m.n}))].map(a=>a.name)),f=[...new Set(NAMES[sex])].filter(n=>!used.has(n));return pick(f.length?f:NAMES[sex])}
 /* ---------- Handel: Kunden zahlen immer mehr als der Sofortverkauf ---------- */
-const MINB=1.25,ordMax=()=>S.lvl<4?3:S.lvl<8?4:S.lvl<12?5:6,cuL=k=>[2,5,10,20].filter(n=>(S.cu[k]||0)>=n).length,cuT=['Neu hier','Bekannt','Stammkunde','Guter Freund','Ehrengast'];
+const MINB=1.25,ordMax=()=>S.lvl<4?3:S.lvl<8?4:S.lvl<12?5:S.lvl<27?6:7,cuL=k=>[2,5,10,20].filter(n=>(S.cu[k]||0)>=n).length,cuT=['Neu hier','Bekannt','Stammkunde','Guter Freund','Ehrengast'];
 const bid=(a,o)=>Math.max(Math.ceil(value(a)*MINB),Math.round(earn(o.pay)*(1+cuL(o.k)*.05)*(o.hg?o.hg.m:1)));
 const bestBid=o=>S.an.filter(a=>fits(a,o)).reduce((m,a)=>Math.max(m,bid(a,o)),0);
 const heart=k=>`<span class="st">${[1,2,3,4].map(n=>`<img src="img/i-heart.webp" alt="" class="${n<=cuL(k)?'':'no'}">`).join('')}</span>`;
@@ -609,7 +611,7 @@ function coach(){if(!tb||S.tut>=TUT.length)return;const t=TUT[S.tut];if(t[2]()){
   if(sheet&&(typeof q!='string'||q.startsWith('nav')))q='#x';if(typeof q=='string'){const e=$(q);if(!e){p.hidden=true;return}const r=e.getBoundingClientRect();x=r.left+r.width/2;y=q=='#pet'?r.top+r.height*.35:r.top+Math.min(10,r.height/2)}else{x=(q[0]-cx)*Z+VW/2;y=(q[1]-cy)*Z+VH/2}
   p.hidden=false;p.style.transform=`translate(${cl(x,24,VW-24)}px,${cl(y,70,VH-20)}px)`;$('#coach').className=(sheet?'low ':'')+(y>VH*.58?'top':'')}
 /* ---------- Neuigkeiten und Update-Hinweis ---------- */
-const NEWS=[['salat','Die Beete sind wieder wie früher: Jedes Beet wird einzeln geerntet und einzeln gesät.']];
+const NEWS=[['dna','Mehrfarbige Babys! Ab Level 9 können eure eigenen Würfe zwei oder sogar drei Farben haben. Zu kaufen gibt es sie nie.'],['heart','So klappt es: Verpaart Tiere mit unterschiedlichen Farben. Die Prognose zeigt die Chance.'],['star','Bis Level 50 gibt es jetzt Neues freizuschalten: Anbauten, Meisterernte, mehr Kunden und mehr.'],['pokal','Zwei neue Ligen, ein neues Schauthema und der Erfolg „Farbkünstler“.']];
 V.news=()=>['Das ist neu',NEWS.map(([i,t])=>`<div class="row">${I(i)}<div>${t}</div></div>`).join('')+'<div class="btns"><button class="b g" data-a="close">Zum Hof</button></div>'];
 V.start=()=>{const n=S.an.map(a=>esc(a.name));return['Willkommen!',`<div style="text-align:center">${pic(S.an[0],'big')}</div><p><b>${n.slice(0,3).join(', ')} und ${n[3]}</b> warten schon auf euch. Pflegt sie, züchtet seltene Farben und baut euren Hof aus.</p><div class="btns"><button class="b g" data-a="tutgo">Zeig mir, wie es geht</button><button class="b w" data-a="close">Ich kenne mich aus</button></div>`]};
 let upSeen=false;async function checkVer(){if(upSeen||location.hostname.endsWith('claudeusercontent.com'))return;try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v.v&&v.v!=VER){upSeen=true;$('#upd').hidden=false}}catch(e){}}
@@ -681,6 +683,29 @@ for(const v of['goals','week','path','ach']){const f=V[v];V[v]=()=>{const r=f(),
 /* Leiste unten bleibt auch bei offenem Fenster da */
 A.nav=v=>{if(sheet&&!hist.length&&sheet[0]==v)return closeS();sheet=null;open(v)};
 function navOn(){const v=sheet&&sheet[0],g=grp(v);$('#sheet').classList.toggle('full',['start','lvlup','bye','welcome','news','reset'].includes(v));const m={orders:0,animals:1,market:2,build:3,goals:4},x=v=='animal'||v=='mate'||v=='move'||v=='name'||v=='pen'?1:v=='mach'?3:v=='offer'?2:g==0?0:g==4?1:g==1?2:g==2?3:g==3?4:-1;document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i==x))}
+/* ---------- Mehrfarbige Tiere: nur durch eigene Zucht ----------
+   Gen M: ein M = zwei Farben, zwei M = drei Farben. Es entsteht nur bei Geburten, wenn die Eltern verschiedene Farben haben.
+   Zweite und dritte Farbe stammen immer aus den Farben der Eltern. */
+const MIXL=9,MIXP=.12;
+function mixN(p){return p.z?p.z2?2:1:0}
+function cname(p){return [p.c,p.z,p.z2].filter(Boolean).map(c=>COL[c][0]).join('-')}
+function pname(p){return p.s==2?p.z2?'Dreifarbig':p.z?'Zweifarbig':PAT[2]:PAT[p.s]}
+const msum=g=>g.M?g.M[0]+g.M[1]:0,cols=(sp,g)=>{const p=pheno(sp,g);return[p.c,p.z,p.z2].filter(Boolean)};
+function mixG(sp,g,ga,gb){const c=pheno(sp,g).c,pool=[...new Set([...cols(sp,ga),...cols(sp,gb)])].filter(x=>x!=c&&x!='weiss');let M=[pick(ga.M||[0,0]),pick(gb.M||[0,0])].sort((x,y)=>y-x);
+  if(!M[0]&&pool.length&&S.lvl>=MIXL&&R()<MIXP)M=[1,0];if(!M[0])return g;g.M=M;if(!pool.length)return g;g.z=pick(pool);if(M[1]){const r=pool.filter(x=>x!=g.z);if(r.length)g.z2=pick(r)}return g}
+function mixGene(a){const n=msum(a.g);return S.lvl<MIXL&&!n?'':`<div><b>${['m m','M m','M M'][n]}</b>Mehrfarbig: ein M zwei, zwei M drei Farben${n&&!a.g.z?' (hier verdeckt)':''}</div>`}
+{const f=forecast;forecast=(a,b)=>{let h=f(a,b);if(S.lvl<MIXL)return h+`<p class="cmp2">Mehrfarbige Babys gibt es ab Level ${MIXL}.</p>`;const n=[0,0,0];for(let i=0;i<800;i++)n[mixN(pheno(a.sp,mixG(a.sp,cross(a.g,b.g),a.g,b.g)))]++;const q=x=>Math.round(x/8);
+  return h+`<div class="mixf">${n[1]?`<span class="tag">Zweifarbig ${q(n[1])} %</span>`:''}${n[2]?`<span class="tag">Dreifarbig ${q(n[2])} %</span>`:''}${n[1]||n[2]?'':'<small>Für mehrfarbige Babys brauchen die Eltern verschiedene Farben.</small>'}</div>`}}
+/* Zuchtbuch: Farbkarte, Zeile = Grundfarbe, Spalte = zweite Farbe */
+{const f=V.book;V.book=()=>{const r=f(),cs=Object.keys(COL),z=cs.filter(c=>c!='weiss'),hx=c=>'#'+TINT[c];
+  r[1]=r[1].replace('<h3>Erinnerungswiese</h3>',`<h3>Farbkombinationen</h3><p>${S.lvl<MIXL?`Ab Level ${MIXL} können`:'Hier können'} eure eigenen Würfe mehrere Farben haben. Verpaart dafür Tiere mit verschiedenen Farben. Auf dem Markt gibt es solche Tiere nie.</p>${['m','h'].map(sp=>{const n=Object.keys(S.dex).filter(k=>k.startsWith(sp+'b')).length,t=cs.filter(c=>S.dex[sp+'t'+c]).length;
+   return`<div class="ord"><b>${SP[sp].n}: ${n} von 36 Kombinationen</b><div class="mx">${cs.map(c=>z.map(d=>c==d?'<i></i>':S.dex[sp+'b'+c+'_'+d]?`<i class="y" title="${COL[c][0]}-${COL[d][0]}" style="background:linear-gradient(135deg,${hx(c)} 50%,${hx(d)} 50%)"></i>`:`<i class="q" style="background:linear-gradient(135deg,${hx(c)}55 50%,${hx(d)}55 50%)">?</i>`).join('')).join('')}</div><small>Dreifarbig: ${t} von 7 Grundfarben${t?' ('+cs.filter(c=>S.dex[sp+'t'+c]).map(c=>COL[c][0]).join(', ')+')':''}</small></div>`}).join('')}<h3>Erinnerungswiese</h3>`);return r}}
+/* ---------- Ausbau nach Level 20 ---------- */
+function starMax(){return 5+(S.lvl>31)+(S.lvl>41)}
+function yld(k){return CROP[k][2]+(S.lvl>24)+(S.lvl>34)}
+const ANB=[[21,4000],[30,9000],[40,18000]];
+{const f=V.pen;V.pen=id=>{const r=f(id),p=pen(id),x=p.x||0,n=ANB[x];if(S.lvl>14)r[1]+=`<div class="row"><div><b>Anbau ${Math.min(3,x+1)} von 3</b><small>1 Platz mehr, jetzt ${PT[p.type][1]+x}</small></div>${!n?'<b>Gebaut</b>':S.lvl<n[0]?lock(n[0]):`<button class="b" data-a="anbau:${id}">${coin(n[1])}</button>`}</div>`;return r}}
+A.anbau=id=>{const p=pen(id),n=ANB[p.x||0];if(!n||S.lvl<n[0]||!pay(n[1]))return;p.x=(p.x||0)+1;xp(40);snd('lvl');fly('paw',6);re()};
 
 /* Streicheln: echte Fingerbewegung über dem Tier */
 let lp=null,acc=0;const petOff=()=>{lp=null;$('#pet')?.classList.remove('on')};
@@ -710,7 +735,7 @@ window.claude?.hot?.snapshot?.(()=>({s:JSON.stringify(S)}));
   startTint();
   let raw=null;try{raw=localStorage.getItem(KEY);baseT=JSON.parse(raw)?.t||0}catch(e){}
   fit();home();if(!(raw&&load(raw))){baseT=0;fresh();open('start')}
-  S.speed=1;render();dirty=0;greet();if(S.ver!=VER){if(S.ver!==undefined&&!sheet)open('news');S.ver=VER}setTimeout(checkVer,4000);last=Date.now();setInterval(tick,1000);requestAnimationFrame(t=>{lf=t;loop(t)});$('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),500);window.game={stat,tintMode:()=>tw?'worker':'main',newOrder,bid,colFit,els,wheel,E:{CROPS,IT,MA,SP,DEKO,BEDLV,PENLV,PCOST,stored},get S(){return S},step,A,render,re,tick,fits,value,cam:(x,y,z)=>{glide=null;cx=x;cy=y;Z=z;clampCam()},hits:()=>hits,scr:(x,y)=>[(x-cx)*Z+VW/2,(y-cy)*Z+VH/2]};
+  S.speed=1;render();dirty=0;greet();if(S.ver!=VER){if(S.ver!==undefined&&!sheet)open('news');S.ver=VER}setTimeout(checkVer,4000);last=Date.now();setInterval(tick,1000);requestAnimationFrame(t=>{lf=t;loop(t)});$('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),500);window.game={mixG,pheno,birth,need,unlocks,stat,tintMode:()=>tw?'worker':'main',newOrder,bid,colFit,els,wheel,E:{CROPS,IT,MA,SP,DEKO,BEDLV,PENLV,PCOST,stored},get S(){return S},step,A,render,re,tick,fits,value,cam:(x,y,z)=>{glide=null;cx=x;cy=y;Z=z;clampCam()},hits:()=>hits,scr:(x,y)=>[(x-cx)*Z+VW/2,(y-cy)*Z+VH/2]};
   try{const u=await claude.use('user'),db=await claude.use('db');if(!u||!db)return;const id=await u.id();if(!id)return;cloud=db.doc('data/users/'+id+'/fellbande');await pull();if(ready)save(true)}catch(e){}
 })();
 }
